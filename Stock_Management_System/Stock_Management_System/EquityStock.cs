@@ -10,7 +10,7 @@ namespace Stock_Management_System
     {
         public string Exchange { get; set; }
 
-        public EquityStock(int stockId, string name, int quantity, decimal price, string exchange) : base(stockId, name, quantity, price)
+        public EquityStock(int stockId, string name, int quantity, decimal price, string type,string exchange) : base(stockId, name, quantity, price,type)
         {
             Exchange = exchange;
         }

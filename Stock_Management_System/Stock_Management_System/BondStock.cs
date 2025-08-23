@@ -9,7 +9,7 @@ namespace Stock_Management_System
     internal class BondStock : Stock
     {
         public double InterestRate { get; set; }
-        public BondStock(int stockId, string name, int quantity, decimal price, double interestRate) : base(stockId, name, quantity, price)
+        public BondStock(int stockId, string name, int quantity, decimal price,string type, double interestRate) : base(stockId, name, quantity, price,type)
         {
             InterestRate = interestRate;
         }

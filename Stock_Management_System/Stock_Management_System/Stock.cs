@@ -13,8 +13,10 @@ namespace Stock_Management_System
         public int Quantity { get; set; }
         public decimal Price { get; set; }
 
+        public String Type { get; set; }
 
-        public Stock(int stockId, string name, int quantity, decimal price)
+
+        public Stock(int stockId, string name, int quantity, decimal price,String type)
         {
             //if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
             //if (name.Trim().Equals("")) throw new ArgumentException("Name cannot be empty.");
@@ -25,12 +27,13 @@ namespace Stock_Management_System
             Name = name;
             Quantity = quantity;
             Price = price;
+            Type = type;
         }
 
 
         public virtual void DisplayDetails()
         {
-            Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name}, Quantity: {Quantity}, Price: {Price}");
+            Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}");
         }
     }
 }
