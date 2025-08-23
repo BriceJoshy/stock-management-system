@@ -82,5 +82,3 @@ The system should allow:
 5. **SQL Integration** – Store/retrieve stock & trade data.
 6. **Reporting with LINQ** – Inventory and valuation reports.
 7. **Unit Tests** – Test core stock operations.
-
-https://gitlab.stackroute.in/Brice.Joshy/stock_management_dotnet.git
