@@ -31,9 +31,10 @@ namespace Stock_Management_System
         }
 
 
-        public virtual void DisplayDetails()
+        public virtual string DisplayDetails()
         {
             Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}");
-        }
+            return $"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}";        }
+       
     }
 }

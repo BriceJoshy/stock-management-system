@@ -14,10 +14,14 @@ namespace Stock_Management_System
             InterestRate = interestRate;
         }
 
-        public override void DisplayDetails()
+        public override string DisplayDetails()
         {
             base.DisplayDetails();
             Console.WriteLine($", Interest: {InterestRate}");
+            return base.DisplayDetails()+ $", Interest: {InterestRate}";
+           
+
+
         }
 
 

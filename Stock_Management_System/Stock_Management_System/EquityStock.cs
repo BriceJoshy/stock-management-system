@@ -15,10 +15,13 @@ namespace Stock_Management_System
             Exchange = exchange;
         }
 
-        public override void DisplayDetails()
+        public override string DisplayDetails()
         {
            base.DisplayDetails();
            Console.WriteLine($", Exchange: {Exchange}");
+            return base.DisplayDetails()+$", Exchange: {Exchange}";
         }
+
+        
     }
 }
