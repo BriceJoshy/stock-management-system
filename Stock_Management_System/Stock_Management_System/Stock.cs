@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Stock_Management_System
+{
+    internal abstract class Stock
+    {
+        public int StockId { get; set; }
+        public string Name { get; set; }
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
+
+
+        public Stock(int stockId, string name, int quantity, decimal price)
+        {
+            //if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
+            //if (name.Trim().Equals("")) throw new ArgumentException("Name cannot be empty.");
+            //if (quantity < 0) throw new ArgumentException("Quantity cannot be less than 0.");
+            //if (price <= 0) throw new ArgumentException("Quantity cannot be less than or equal to 0.");
+
+            StockId = stockId;
+            Name = name;
+            Quantity = quantity;
+            Price = price;
+        }
+
+
+        public virtual void DisplayDetails()
+        {
+            Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name}, Quantity: {Quantity}, Price: {Price}");
+        }
+    }
+}

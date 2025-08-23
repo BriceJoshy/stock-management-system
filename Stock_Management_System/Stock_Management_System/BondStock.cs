@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Stock_Management_System
+{
+    internal class BondStock : Stock
+    {
+        public double InterestRate { get; set; }
+        public BondStock(int stockId, string name, int quantity, decimal price, double interestRate) : base(stockId, name, quantity, price)
+        {
+            InterestRate = interestRate;
+        }
+
+        public override void DisplayDetails()
+        {
+            base.DisplayDetails();
+            Console.WriteLine($", Interest: {InterestRate}");
+        }
+
+
+    }
+}
