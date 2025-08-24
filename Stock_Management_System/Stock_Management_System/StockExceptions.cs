@@ -24,7 +24,7 @@ namespace Stock_Management_System
     }
 
      
-        internal class NegativePriceOrQuantity : Exception
+    internal class NegativePriceOrQuantity : Exception
     {
         public NegativePriceOrQuantity() { }
 

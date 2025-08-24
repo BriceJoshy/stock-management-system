@@ -13,17 +13,13 @@ namespace Stock_Management_System
         {
             InterestRate = interestRate;
         }
+       public BondStock() : base() { }
 
         public override string DisplayDetails()
         {
-            base.DisplayDetails();
-            Console.WriteLine($", Interest: {InterestRate}");
-            return base.DisplayDetails()+ $", Interest: {InterestRate}";
-           
-
-
+            //base.DisplayDetails();
+            //Console.WriteLine($", Interest: {InterestRate}");
+            return base.DisplayDetails()+ $",Interest: {InterestRate}";
         }
-
-
     }
 }

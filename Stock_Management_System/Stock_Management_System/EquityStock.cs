@@ -17,11 +17,12 @@ namespace Stock_Management_System
 
         public override string DisplayDetails()
         {
-           base.DisplayDetails();
-           Console.WriteLine($", Exchange: {Exchange}");
-            return base.DisplayDetails()+$", Exchange: {Exchange}";
+           //base.DisplayDetails();
+           //Console.WriteLine($", Exchange: {Exchange}");
+            return base.DisplayDetails()+$",Exchange: {Exchange}";
         }
+        public EquityStock() : base() { }
 
-        
+
     }
 }
