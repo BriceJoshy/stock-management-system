@@ -15,7 +15,7 @@ namespace Stock_Management_System
 
         public String Type { get; set; }
 
-
+        public Stock() { }
         public Stock(int stockId, string name, int quantity, decimal price,String type)
         {
             //if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
@@ -33,8 +33,8 @@ namespace Stock_Management_System
 
         public virtual string DisplayDetails()
         {
-            Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}");
-            return $"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}";        }
+            //Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}");
+            return $"StockId: {StockId},Name: {Name},Type:{Type},Quantity: {Quantity},Price: {Price}";        }
        
     }
 }
