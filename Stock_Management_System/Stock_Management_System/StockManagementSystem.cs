@@ -2,7 +2,6 @@
 {
     class FileHandler
     {
-<<<<<<< HEAD
         public static void SaveStockToFile(List<Stock> stocks)
         {
             using (StreamWriter sw = new StreamWriter(@"..\..\..\Stocks.txt",true))
@@ -22,9 +21,6 @@
             }
         }
 
-=======
-       
->>>>>>> 8b54fa693df46ffb97ea2269a8021c1dd146b9df
         internal class StockManagementSystem
         {
 
@@ -257,17 +253,14 @@
                 {
                     Console.WriteLine($"Unexpected error: {ex.Message}\n");
                 }
-<<<<<<< HEAD
             }
 
 
             static void Main(string[] args)
-=======
                 SaveStockToFile(stocks);
             }
 
             public static void DisplayStockDetails()
->>>>>>> 8b54fa693df46ffb97ea2269a8021c1dd146b9df
             {
                 foreach (Stock stk in stocks)
                 {
@@ -298,9 +291,7 @@
                     Stock stockToBuy = stocks.FirstOrDefault(s => s.StockId == stockId);
                     if (stockToBuy == null)
                     {
-<<<<<<< HEAD
                         FileHandler.ReadStockFromFile();
-=======
                         throw new InvalidStockID("Stock with the given ID does not exist.");
                     }
 
@@ -459,7 +450,6 @@
                         {
                             equityStock.Exchange = newExchange;
                         }
->>>>>>> 8b54fa693df46ffb97ea2269a8021c1dd146b9df
                     }
                     else if (stockToUpdate is BondStock bondStock)
                     {
