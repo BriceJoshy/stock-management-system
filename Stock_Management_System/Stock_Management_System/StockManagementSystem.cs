@@ -129,6 +129,7 @@
 
             static void Main(string[] args)
             {
+                SaveStockToFile(stocks);
                 FileStream fs = new FileStream(@"..\..\..\Stocks.txt", FileMode.OpenOrCreate);
                 fs.Close();
                 FileStream fs1 = new FileStream(@"..\..\..\Trades.txt", FileMode.OpenOrCreate);
@@ -253,11 +254,6 @@
                 {
                     Console.WriteLine($"Unexpected error: {ex.Message}\n");
                 }
-            }
-
-
-            static void Main(string[] args)
-                SaveStockToFile(stocks);
             }
 
             public static void DisplayStockDetails()
