@@ -1,2 +1,3 @@
 [BUY] StockId: 1, Name: tcs, Quantity Bought: 1, Date: 24-08-2025 19:49:17
 [SELL] StockId: 1, Name: tcs, Quantity Sold: 1, Date: 24-08-2025 19:56:09
+[BUY] StockId: 1, Name: tcs, Quantity Bought: 16, Date: 25-08-2025 12.33.36 PM
