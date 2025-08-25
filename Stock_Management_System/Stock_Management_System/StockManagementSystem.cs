@@ -1,14 +1,16 @@
-﻿using Stock_Management_System.Service;
-using Stock_Management_System.Utils;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace Stock_Management_System
-{ 
-        internal class StockManagementSystem
-        {
+﻿namespace Stock_Management_System
+{
+    internal class StockManagementSystem
+    {
         static void Main(string[] args)
         {
-            var service = new StockService();
+            StockService.SaveStockToFile();
+            FileStream fs = new FileStream(@"..\..\..\Stocks.txt", FileMode.OpenOrCreate);
+            fs.Close();
+            FileStream fs1 = new FileStream(@"..\..\..\Trades.txt", FileMode.OpenOrCreate);
+            fs1.Close();
+            StockService.LoadStocksFromFile();
+            StockService.LoadTradesFromFile();
             bool noError = true;
             while (noError)
             {
@@ -35,50 +37,49 @@ namespace Stock_Management_System
 
                 switch (input)
                 {
-                    case 1:
-                        {
-                            StockService.BuyStock();
-                            break;
-                        }
-                    case 2:
-                        {
-                            StockService.DisplayStockDetails();
-                            break;
-                        }
-                    case 3:
-                        {
-                            StockService.SellStock();
-                            break;
-                        }
-                    case 4:
-                        {
-                            StockService.UpdateStock();
-                            break;
-                        }
-                    case 5:
-                        {
-                            //StockService.DeleteStock();
-                            break;
-                        }
-                    case 6:
-                        {
-                            StockService.DisplayTradeDetails();
-                            break;
-                        }
-                    case 7:
-                        {
-                            noError = false;
-                            Console.WriteLine("Application closed successfully");
-                            break;
-                        }
+                    case 1: 
+                    {
+                        StockService.BuyStock();
+                        break; 
+                    }
+                    case 2: 
+                    {
+                        StockService.DisplayStockDetails();
+                        break; 
+                    }
+                    case 3: 
+                    { 
+                        StockService.SellStock(); 
+                        break; 
+                    }
+                    case 4: 
+                    { 
+                        StockService.UpdateStock(); 
+                        break; 
+                    }
+                    case 5: 
+                    {
+                        StockService.DeleteStock();
+                        break; 
+                    }
+                    case 6: 
+                    { 
+                        StockService.DisplayTradeDetails(); 
+                        break; 
+                    }
+                    case 7: 
+                    {
+                        noError = false;
+                        Console.WriteLine("Application closed successfully");
+                        break;
+                    }
                     default:
-                        {
-                            Console.WriteLine("Choose from above options");
-                            break;
-                        }
+                    {
+                        Console.WriteLine("Choose from above options");
+                        break;
+                    }
                 }
             }
-        }
+        }            
     }
 }
-
