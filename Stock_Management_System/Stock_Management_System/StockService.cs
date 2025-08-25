@@ -371,6 +371,55 @@ namespace Stock_Management_System
                 Console.WriteLine("Unexpected Error: " + ex.Message);
             }
         }
+        public static void DeleteStock()
+        {
+            try
+            {
+                Console.Write("Enter Stock ID to delete: ");
+                if (!int.TryParse(Console.ReadLine(), out int stockId))
+                {
+                    Console.WriteLine("Invalid stock ID format.");
+                    return;
+                }
+
+                Stock stockToDelete = stocks.FirstOrDefault(s => s.StockId == stockId);
+                if (stockToDelete == null)
+                {
+                    throw new InvalidStockID("Stock with the given ID does not exist.");
+                }
+
+                Console.WriteLine("Are you sure you want to delete this stock? (Y/N)");
+                Console.WriteLine(stockToDelete.DisplayDetails());
+                string confirmation = Console.ReadLine();
+
+                if (confirmation.Equals("y"))
+                {
+                    stocks.Remove(stockToDelete);
+
+                    // Save updated stock list to file
+                    SaveStockToFile();
+
+                    // Log trade
+                    trades.Add($"[DELETE] StockId: {stockToDelete.StockId}, Name: {stockToDelete.Name}, Deleted on: {DateTime.Now}");
+                    SaveTradeToFile();
+
+                    Console.WriteLine("Stock deleted successfully and trade logged.");
+                }
+                else
+                {
+                    Console.WriteLine("Delete operation cancelled.");
+                }
+            }
+            catch (InvalidStockID ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unexpected Error: " + ex.Message);
+            }
+        }
+
 
     }
 }

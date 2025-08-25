@@ -59,7 +59,7 @@
                     }
                     case 5: 
                     {
-                        //StockService.DeleteStock();
+                        StockService.DeleteStock();
                         break; 
                     }
                     case 6: 
