@@ -1,4 +1,1 @@
-StockId: 1,Name: tcs,Type:equity,Quantity: 32,Price: 45,Exchange: 70
-StockId: 1,Name: sfb,Type:Equity,Quantity: 34,Price: 134143,Exchange: fb
-StockId: 1,Name: sfb,Type:Equity,Quantity: 34,Price: 134143,Exchange: fb
-StockId: 33,Name: sfrbsb,Type:Bond,Quantity: 234,Price: 234,Interest: 4.4
+StockId: 33,Name: sfrbsb,Type:Bond,Quantity: 244,Price: 234,Interest: 4.4
