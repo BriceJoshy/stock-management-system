@@ -1,3 +1,1 @@
-StockId: 1,Name: tcs,Type:Bond,Quantity: 1,Price: 23,Interest: 4
-StockId: 2,Name: infosys,Type:Equity,Quantity: 15,Price: 500,Exchange: NSE
-StockId: 3,Name: ust,Type:Equity,Quantity: 500,Price: 399,Exchange: Bse
+StockId: 1,Name: tcs,Type:Equity,Quantity: 2,Price: 234,Exchange: nse
