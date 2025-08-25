@@ -5,7 +5,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <StartupObject>Stock_Management_System.FileHandler.StockManagementSystem</StartupObject>
+    <StartupObject>Stock_Management_System.StockManagementSystem</StartupObject>
   </PropertyGroup>
 
   <ItemGroup>
