@@ -1,111 +1,17 @@
-﻿using System;
+﻿using Stock_Management_System.exceptions;
+using Stock_Management_System.models;
+using Stock_Management_System.utils;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Stock_Management_System
+namespace Stock_Management_System.services
 {
     internal class StockService
     {
-        public static List<Stock> stocks = new List<Stock>();
-        public static List<string> trades = new List<string>();
-
-        public static void SaveStockToFile()
-        {
-            using (StreamWriter sw = new StreamWriter(@"..\..\..\Stocks.txt"))
-            {
-                foreach (Stock st in stocks)
-                {
-                    sw.WriteLine(st.DisplayDetails());
-                }
-            }
-        }
-        public static void SaveTradeToFile()
-        {
-            using (StreamWriter sw = new StreamWriter(@"..\..\..\Trades.txt"))
-            {
-                foreach (string trade in trades)
-                {
-                    sw.WriteLine(trade);
-                }
-            }
-        }
-        public static void LoadStocksFromFile()
-        {
-            string filePath = @"..\..\..\Stocks.txt";
-            if (!File.Exists(filePath)) return;
-
-            string[] lines = File.ReadAllLines(filePath);
-            foreach (string line in lines)
-            {
-                if (string.IsNullOrWhiteSpace(line)) continue;
-
-                try
-                {
-                    // Example line:
-                    // StockId: 1, Name: tcs,Type:Bond Quantity: 1, Price: 23, Interest: 4
-                    string[] parts = line.Split(',');
-
-                    int stockId = 0;
-                    string name = "";
-                    string type = "";
-                    int quantity = 0;
-                    decimal price = 0;
-                    string exchange = "";
-                    double interest = 0;
-
-                    foreach (string part in parts)
-                    {
-                        //Console.WriteLine(part);
-                        string trimmed = part.Trim();
-                        if (trimmed.StartsWith("StockId:"))
-                            stockId = int.Parse(trimmed.Replace("StockId:", "").Trim());
-                        else if (trimmed.StartsWith("Name:"))
-                            name = trimmed.Replace("Name:", "").Trim();
-                        else if (trimmed.StartsWith("Type:"))
-                            type = trimmed.Replace("Type:", "").Trim();
-                        else if (trimmed.StartsWith("Quantity:"))
-                            quantity = int.Parse(trimmed.Replace("Quantity:", "").Trim());
-                        else if (trimmed.StartsWith("Price:"))
-                            price = decimal.Parse(trimmed.Replace("Price:", "").Trim());
-                        else if (trimmed.StartsWith("Exchange:"))
-                            exchange = trimmed.Replace("Exchange:", "").Trim();
-                        else if (trimmed.StartsWith("Interest:"))
-                            interest = double.Parse(trimmed.Replace("Interest:", "").Trim());
-                    }
-
-                    if (type == "Bond")
-
-                    {
-                        //Console.WriteLine("Adding Bond");
-                        stocks.Add(new BondStock(stockId, name, quantity, price, type, interest));
-                    }
-                    else if (type == "Equity")
-                    {
-                        //Console.WriteLine("Adding Equity");
-                        stocks.Add(new EquityStock(stockId, name, quantity, price, type, exchange));
-                    }
-                }
-                catch
-                {
-                    continue;
-                }
-            }
-        }
-        public static void LoadTradesFromFile()
-        {
-            string filePath = @"..\..\..\Trades.txt";
-            if (!File.Exists(filePath)) return;
-
-            string[] lines = File.ReadAllLines(filePath);
-            foreach (string line in lines)
-            {
-                if (string.IsNullOrWhiteSpace(line)) continue;
-
-                trades.Add(line.Trim());
-            }
-        }
+        
 
         public static void AddStock()
         {
@@ -135,21 +41,21 @@ namespace Stock_Management_System
                     Console.Write("Enter Exchange value : ");
                     string exchange = Console.ReadLine();
                     Stock stock = new EquityStock(stockId, name, qty, price, type, exchange);
-                    stocks.Add(stock);
+                    FileHandling.stocks.Add(stock);
                 }
                 else if (type.Equals("Bond", StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter Interest Rate : ");
                     double interest = double.Parse(Console.ReadLine());
                     Stock stock = new BondStock(stockId, name, qty, price, type, interest);
-                    stocks.Add(stock);
+                    FileHandling.stocks.Add(stock);
                 }
                 else
                 {
                     throw new ArgumentException("Invalid stock type. Please enter 'Equity' or 'Bond'.");
                 }
 
-                SaveStockToFile();
+                FileHandling.SaveStockToFile();
                 Console.WriteLine("Stock added successfully!\n");
             }
             catch (FormatException)
@@ -165,20 +71,6 @@ namespace Stock_Management_System
                 Console.WriteLine($"Unexpected error: {ex.Message}\n");
             }
         }
-        public static void DisplayStockDetails()
-        {
-            foreach (Stock stk in stocks)
-            {
-                Console.WriteLine(stk.DisplayDetails());
-            }
-        }
-        public static void DisplayTradeDetails()
-        {
-            foreach (string trade in trades)
-            {
-                Console.WriteLine(trade);
-            }
-        }
         public static void BuyStock()
         {
             try
@@ -190,11 +82,11 @@ namespace Stock_Management_System
                     return;
                 }
 
-                Stock stockToBuy = stocks.FirstOrDefault(s => s.StockId == stockId);
+                Stock stockToBuy = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockId);
                 if (stockToBuy == null)
                 {
                     //FileHandlar.LoadStockFromFile();
-                    LoadStocksFromFile();
+                    FileHandling.LoadStocksFromFile();
                     //throw new InvalidStockID("Stock with the given ID does not exist.");
                     Console.WriteLine("Stock with the given ID does not exist.\nAdd new Stock");
                     AddStock();
@@ -217,11 +109,11 @@ namespace Stock_Management_System
                 stockToBuy.Quantity += quantityToBuy;
 
                 // Save to Stocks.txt
-                SaveStockToFile();
+                FileHandling.SaveStockToFile();
 
                 // Log the trade
-                trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
-                SaveTradeToFile();
+                FileHandling.trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
+                FileHandling.SaveTradeToFile();
                 Console.WriteLine("Stock purchase successful and logged.");
             }
             catch (InvalidStockID ex)
@@ -248,7 +140,7 @@ namespace Stock_Management_System
                     return;
                 }
 
-                Stock stockToSell = stocks.FirstOrDefault(s => s.StockId == stockId);
+                Stock stockToSell = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockId);
                 if (stockToSell == null)
                 {
                     throw new InvalidStockID("Stock with the given ID does not exist.");
@@ -275,11 +167,11 @@ namespace Stock_Management_System
                 stockToSell.Quantity -= quantityToSell;
 
                 // Save updated stock list
-                SaveStockToFile();
+                FileHandling.SaveStockToFile();
 
                 // Log the trade
-                trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
-                SaveTradeToFile();
+                FileHandling.trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
+                FileHandling.SaveTradeToFile();
                 Console.WriteLine("Stock sold successfully and trade logged.");
             }
             catch (InvalidStockID ex)
@@ -310,7 +202,7 @@ namespace Stock_Management_System
                     return;
                 }
 
-                Stock stockToUpdate = stocks.FirstOrDefault(s => s.StockId == stockID);
+                Stock stockToUpdate = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockID);
                 if (stockToUpdate == null)
                 {
                     throw new InvalidStockID("Stock with the given ID does not exist.");

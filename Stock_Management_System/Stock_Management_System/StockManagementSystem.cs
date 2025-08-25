@@ -1,16 +1,18 @@
-﻿namespace Stock_Management_System
+﻿using Stock_Management_System.utils;
+using Stock_Management_System.services;
+namespace Stock_Management_System
 {
     internal class StockManagementSystem
     {
         static void Main(string[] args)
         {
-            StockService.SaveStockToFile();
+            FileHandling.SaveStockToFile();
             FileStream fs = new FileStream(@"..\..\..\Stocks.txt", FileMode.OpenOrCreate);
             fs.Close();
             FileStream fs1 = new FileStream(@"..\..\..\Trades.txt", FileMode.OpenOrCreate);
             fs1.Close();
-            StockService.LoadStocksFromFile();
-            StockService.LoadTradesFromFile();
+            FileHandling.LoadStocksFromFile();
+            FileHandling.LoadTradesFromFile();
             bool noError = true;
             while (noError)
             {
@@ -44,7 +46,7 @@
                     }
                     case 2: 
                     {
-                        StockService.DisplayStockDetails();
+                            FileHandling.DisplayStockDetails();
                         break; 
                     }
                     case 3: 
@@ -63,8 +65,8 @@
                         break; 
                     }
                     case 6: 
-                    { 
-                        StockService.DisplayTradeDetails(); 
+                    {
+                            FileHandling.DisplayTradeDetails(); 
                         break; 
                     }
                     case 7: 
