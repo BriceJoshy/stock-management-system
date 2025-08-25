@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Stock_Management_System
+namespace Stock_Management_System.Utils
 {
     internal class SellingMoreThanAvailableQuantity : Exception
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Stock_Management_System
+namespace Stock_Management_System.Models
 {
     internal abstract class Stock
     {
@@ -13,10 +13,10 @@ namespace Stock_Management_System
         public int Quantity { get; set; }
         public decimal Price { get; set; }
 
-        public String Type { get; set; }
+        public string Type { get; set; }
 
         public Stock() { }
-        public Stock(int stockId, string name, int quantity, decimal price,String type)
+        public Stock(int stockId, string name, int quantity, decimal price,string type)
         {
             //if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
             //if (name.Trim().Equals("")) throw new ArgumentException("Name cannot be empty.");
