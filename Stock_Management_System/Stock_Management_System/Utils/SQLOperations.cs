@@ -57,6 +57,55 @@ namespace Stock_Management_System.Utils
                 }
             }
         }
+        public List<Stock> GetAllStocksFromDB()
+        {
+            List<Stock> dbStocks = new List<Stock>();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "SELECT StockID, StockName, Quantity, Price, Exchange, StockType, Interest FROM Stocks;";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            string stockType = reader["StockType"].ToString();
+
+                            if (stockType == "Equity")
+                            {
+                                dbStocks.Add(new EquityStock()
+                                {
+                                    StockId = Convert.ToInt32(reader["StockID"]),
+                                    Name = reader["StockName"].ToString(),
+                                    Type = stockType,
+                                    Quantity = Convert.ToInt32(reader["Quantity"]),
+                                    Price = Convert.ToDecimal(reader["Price"]),
+                                    Exchange = reader["Exchange"].ToString()
+                                });
+                            }
+                            else if (stockType == "Bond")
+                            {
+                                dbStocks.Add(new BondStock()
+                                {
+                                    StockId = Convert.ToInt32(reader["StockID"]),
+                                    Name = reader["StockName"].ToString(),
+                                    Type = stockType,
+                                    Quantity = Convert.ToInt32(reader["Quantity"]),
+                                    Price = Convert.ToDecimal(reader["Price"]),
+                                    InterestRate = Convert.ToDouble(reader["Interest"])
+                                });
+                            }
+                        }
+                    }
+                }
+            }
+
+            return dbStocks;
+        }
+
         public void SQLAddition(Stock stock)
         {
            
@@ -121,7 +170,6 @@ namespace Stock_Management_System.Utils
                 }
             }
         }
-
         // updates the stock. used in buy and sell functionality
         public  void UpdateStockQuantityinDB(int stockId, int quantity)
         {
