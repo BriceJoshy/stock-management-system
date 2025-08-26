@@ -1,1 +1,1 @@
-
+StockId: 1,Name: TCS,Type:Equity,Quantity: 50,Price: 443,Exchange: NSE

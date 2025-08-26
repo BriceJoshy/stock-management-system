@@ -9,8 +9,8 @@ namespace Stock_Management_System.Utils
 {
     internal class FileHandler
     {
-        private static string stockFile = @"..\..\..\Stocks.txt";
-        private static string tradeFile = @"..\..\..\Trades.txt";
+        public static string stockFile = @"..\..\..\Stocks.txt";
+        public static string tradeFile = @"..\..\..\Trades.txt";
 
         public static void SaveStockToFile(List<Stock> stocks)
         {
