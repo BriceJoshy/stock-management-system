@@ -1,0 +1,5 @@
+[BUY] StockId: 589, Name: tcs, Quantity Bought: 44, Date: 26-08-2025 10:08:08
+[BUY] StockId: 589, Name: tcs, Quantity Bought: 4, Date: 26-08-2025 10:16:27
+[SELL] StockId: 589, Name: tcs, Quantity Sold: 50, Date: 26-08-2025 10:17:23
+[DELETE] StockId: 589, Name: tcs, Deleted on: 26-08-2025 10:39:39
+[DELETE] StockId: 787, Name: UST, Deleted on: 26-08-2025 10:42:18

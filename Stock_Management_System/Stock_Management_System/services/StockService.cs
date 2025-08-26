@@ -1,9 +1,11 @@
 ﻿using Stock_Management_System.exceptions;
 using Stock_Management_System.models;
-using Stock_Management_System.utils;
 using Stock_Management_System.services;
+using Stock_Management_System.utils;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -50,6 +52,7 @@ namespace Stock_Management_System.services
                     double interest = double.Parse(Console.ReadLine());
                     Stock stock = new BondStock(stockId, name, qty, price, type, interest);
                     FileHandling.stocks.Add(stock);
+
                 }
                 else
                 {
@@ -57,6 +60,7 @@ namespace Stock_Management_System.services
                 }
 
                 FileHandling.SaveStockToFile();
+                //
                 Console.WriteLine("Stock added successfully!\n");
             }
             catch (FormatException)
@@ -83,10 +87,16 @@ namespace Stock_Management_System.services
             {
                 try
                 {
-                    Console.Write("Enter Stock ID to buy: ");
+                    FileHandling.DisplayStockDetails();
+                    Console.Write("Enter Stock ID to buy [to buy new stock enter '0']: ");
                     if (!int.TryParse(Console.ReadLine(), out int stockId))
                     {
                         Console.WriteLine("Invalid stock ID format.");
+                        return;
+                    }
+                    if(stockId == 0)
+                    {
+                        AddStock();
                         return;
                     }
 
@@ -95,10 +105,10 @@ namespace Stock_Management_System.services
                     {
                         //FileHandlar.LoadStockFromFile();
                         FileHandling.LoadStocksFromFile();
-                        //throw new InvalidStockID("Stock with the given ID does not exist.");
-                        Console.WriteLine("Stock with the given ID does not exist.\nAdd new Stock");
-                        AddStock();
-                        return;
+                        throw new InvalidStockID("Stock with the given ID does not exist.");
+                        //Console.WriteLine("Stock with the given ID does not exist.\nAdd new Stock");
+                        //AddStock();
+                        //return;
                     }
 
                     Console.Write("Enter quantity to buy: ");
@@ -272,6 +282,53 @@ namespace Stock_Management_System.services
                 Console.WriteLine("Unexpected Error: " + ex.Message);
             }
         }
+        public static void DeleteStock()
+        {
+            try
+            {
+                Console.Write("Enter Stock ID to delete: ");
+                if (!int.TryParse(Console.ReadLine(), out int stockId))
+                {
+                    Console.WriteLine("Invalid stock ID format.");
+                    return;
+                }
 
+                Stock stockToDelete = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockId);
+                if (stockToDelete == null)
+                {
+                    throw new InvalidStockID("Stock with the given ID does not exist.");
+                }
+
+                Console.WriteLine("Are you sure you want to delete this stock? (Y/N)");
+                Console.WriteLine(stockToDelete.DisplayDetails());
+                string confirmation = Console.ReadLine();
+
+                if (confirmation.Equals("y"))
+                {
+                    FileHandling.stocks.Remove(stockToDelete);
+
+                    // Save updated stock list to file
+                    FileHandling.SaveStockToFile();
+
+                    // Log trade
+                    FileHandling.trades.Add($"[DELETE] StockId: {stockToDelete.StockId}, Name: {stockToDelete.Name}, Deleted on: {DateTime.Now}");
+                    FileHandling.SaveTradeToFile();
+
+                    Console.WriteLine("Stock deleted successfully and trade logged.");
+                }
+                else
+                {
+                    Console.WriteLine("Delete operation cancelled.");
+                }
+            }
+            catch (InvalidStockID ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unexpected Error: " + ex.Message);
+            }
+        }
     }
 }

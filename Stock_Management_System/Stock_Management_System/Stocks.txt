@@ -1,1 +1,2 @@
-StockId: 589,Name: tcs,Type:Equity,Quantity: 50,Price: 600,Exchange: NSC
+StockId: 787,Name: UST,Type:Equity,Quantity: 90,Price: 89.900,Exchange: BSE
+StockId: 11,Name: google,Type:Equity,Quantity: 8,Price: 90000,Exchange: NSE

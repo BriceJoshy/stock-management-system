@@ -10,9 +10,9 @@ namespace Stock_Management_System
             fs.Close();
             FileStream fs1 = new FileStream(FileHandling.TradesFile, FileMode.OpenOrCreate);
             fs1.Close();
-            Console.WriteLine("FileHandling.LoadStocksFromFile()");
+            //Console.WriteLine("FileHandling.LoadStocksFromFile()");
             FileHandling.LoadStocksFromFile();
-            Console.WriteLine("FileHandling.LoadTradesFromFile()");
+            //Console.WriteLine("FileHandling.LoadTradesFromFile()");
             FileHandling.LoadTradesFromFile();
             bool noError = true;
             while (noError)
@@ -61,7 +61,7 @@ namespace Stock_Management_System
                     }
                     case 5: 
                     {
-                        //StockService.DeleteStock();
+                        StockService.DeleteStock();
                         break; 
                     }
                     case 6: 
