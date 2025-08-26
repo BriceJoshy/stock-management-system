@@ -12,10 +12,12 @@ namespace Stock_Management_System.Utils
 {
     internal class SQLOperations
     {
+        /*
+         add your database links, do not delete, just comment others connection string
+         */
 
         //tharun db link
         string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
-        
        
         //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
 
@@ -57,12 +59,15 @@ namespace Stock_Management_System.Utils
                 }
             }
         }
+
+        // select * from stocks
         public List<Stock> GetAllStocksFromDB()
         {
             List<Stock> dbStocks = new List<Stock>();
 
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
+                // select all query
                 string query = "SELECT StockID, StockName, Quantity, Price, Exchange, StockType, Interest FROM Stocks;";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -102,7 +107,6 @@ namespace Stock_Management_System.Utils
                     }
                 }
             }
-
             return dbStocks;
         }
 
