@@ -12,12 +12,13 @@ namespace Stock_Management_System.Utils
 {
     internal class SQLOperations
     {
-<<<<<<< HEAD
-       
+
+        //tharun db link
         string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
-=======
-        string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
->>>>>>> 1e043578401bd9e462ba225117804c0604a3db71
+        
+       
+        //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
+
         public void CreateTable()
         {     
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -122,11 +123,44 @@ namespace Stock_Management_System.Utils
         }
 
         // updates the stock. used in buy and sell functionality
-        public static void UpdateStock(Stock stock)
+        public  void UpdateStockQuantityFromSQL(int stockId, int quantity)
         {
-            //temp : as of now I am just logging a message
-            Console.WriteLine("Stock data updated successfully");
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
 
+                    string query = @"update stocks 
+                                    set quantity = @quantity 
+                                    WHERE StockId = @StockId";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add parameter to prevent SQL Injection
+                        command.Parameters.AddWithValue("@Quantity", quantity);
+                        command.Parameters.AddWithValue("@StockId", stockId);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                        if (rowsAffected > 0)
+                        {
+                            Console.WriteLine($"Stock with ID {stockId} Updated successfully.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"No stock found with ID {stockId}.");
+                        }
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine("SQL Error: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+            }
         }
         public void DeleteStockFromSQL(int stockId)
         {

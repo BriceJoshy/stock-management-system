@@ -1,11 +1,9 @@
-<<<<<<< HEAD
 StockId: 1,Name: TCS,Type:Equity,Quantity: 143,Price: 443,Exchange: NSE
 StockId: 3,Name: MRF,Type:Bond,Quantity: 10,Price: 5000,Interest: 3
-=======
 StockId: 1,Name: TCS,Type:Equity,Quantity: 160,Price: 443,Exchange: NSE
 StockId: 3,Name: MRF,Type:Bond,Quantity: 7,Price: 5000,Interest: 3
->>>>>>> 7c1b80f131871d0b38e3a17076fdd7acbd2a2f4f
 StockId: 1,Name: TCS,Type:Equity,Quantity: 60,Price: 443,Exchange: NSE
 StockId: 3008,Name: UST,Type:Equity,Quantity: 190,Price: 90878.8,Exchange: BSE
 StockId: 3,Name: penton,Type:Bond,Quantity: 8,Price: 499,Interest: 6
 StockId: 56,Name: srfgsrg,Type:Bond,Quantity: 45,Price: 2456,Interest: 4.46
+StockId: 2,Name: Apple,Type:Equity,Quantity: 130,Price: 3759.13,Exchange: BSE

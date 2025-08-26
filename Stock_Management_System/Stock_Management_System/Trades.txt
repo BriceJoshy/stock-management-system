@@ -8,3 +8,6 @@
 [BUY] StockId: 3008, Name: UST, Quantity Bought: 40, Date: 26-08-2025 16:55:48
 [SELL] StockId: 3008, Name: UST, Quantity Sold: 150, Date: 26-08-2025 16:56:10
 >>>>>>> 7c1b80f131871d0b38e3a17076fdd7acbd2a2f4f
+[BUY] StockId: 2, Name: Apple, Quantity Bought: 70, Date: 26-08-2025 20:40:10
+[SELL] StockId: 2, Name: Apple, Quantity Sold: 70, Date: 26-08-2025 20:45:45
+[BUY] StockId: 2, Name: Apple, Quantity Bought: 100, Date: 26-08-2025 20:46:14
