@@ -350,7 +350,7 @@ namespace Stock_Management_System.Service
                 if (confirmation.Equals("y"))
                 {
                     stocks.Remove(stockToDelete);
-
+                    sqlOperations.DeleteStockFromSQL(stockToDelete.StockId);
                     // Save updated stock list to file
                     FileHandler.SaveStockToFile(stocks);
 

@@ -12,8 +12,12 @@ namespace Stock_Management_System.Utils
 {
     internal class SQLOperations
     {
+<<<<<<< HEAD
        
         string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+=======
+        string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
+>>>>>>> 1e043578401bd9e462ba225117804c0604a3db71
         public void CreateTable()
         {     
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -124,5 +128,43 @@ namespace Stock_Management_System.Utils
             Console.WriteLine("Stock data updated successfully");
 
         }
+        public void DeleteStockFromSQL(int stockId)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+
+                    string query = "DELETE FROM Stocks WHERE StockId = @StockId";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add parameter to prevent SQL Injection
+                        command.Parameters.AddWithValue("@StockId", stockId);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                        if (rowsAffected > 0)
+                        {
+                            Console.WriteLine($"Stock with ID {stockId} deleted successfully.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"No stock found with ID {stockId}.");
+                        }
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine("SQL Error: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+            }
+        }
+
+
     }
 }
