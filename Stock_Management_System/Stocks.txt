@@ -1,1 +1,0 @@
-StockId: 1,Name: tcs,Type:equity,Quantity: 10,Price: 50,Exchange: 100

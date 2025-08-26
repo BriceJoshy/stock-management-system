@@ -1,16 +1,23 @@
-﻿namespace Stock_Management_System
+﻿using Stock_Management_System.Service;
+using Stock_Management_System.Utils;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace Stock_Management_System
 {
     internal class StockManagementSystem
     {
         static void Main(string[] args)
         {
-            StockService.SaveStockToFile();
-            FileStream fs = new FileStream(@"..\..\..\Stocks.txt", FileMode.OpenOrCreate);
+            //Create a File when .txt not present
+            FileStream fs = new FileStream(FileHandler.stockFile, FileMode.OpenOrCreate);
             fs.Close();
-            FileStream fs1 = new FileStream(@"..\..\..\Trades.txt", FileMode.OpenOrCreate);
+            FileStream fs1 = new FileStream(FileHandler.tradeFile, FileMode.OpenOrCreate);
             fs1.Close();
-            StockService.LoadStocksFromFile();
-            StockService.LoadTradesFromFile();
+
+            //Calling the Service constructor to initialize
+            var service = new StockService();
+
+            //Main loop
             bool noError = true;
             while (noError)
             {
@@ -83,3 +90,4 @@
         }            
     }
 }
+
