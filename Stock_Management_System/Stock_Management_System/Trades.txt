@@ -1,6 +1,0 @@
-[BUY] StockId: 1, Name: TCS, Quantity Bought: 500, Date: 26-08-2025 11:41:29
-[BUY] StockId: 1, Name: TCS, Quantity Bought: 3, Date: 26-08-2025 11:43:41
-[SELL] StockId: 1, Name: TCS, Quantity Sold: 500, Date: 26-08-2025 11:44:25
-[BUY] StockId: 1, Name: TCS, Quantity Bought: 7, Date: 26-08-2025 12:34:00
-[SELL] StockId: 3008, Name: UST, Quantity Sold: 200, Date: 26-08-2025 12:35:21
-[SELL] StockId: 2, Name: tata, Quantity Sold: 40, Date: 26-08-2025 12:39:12

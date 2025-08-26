@@ -13,9 +13,12 @@ namespace Stock_Management_System.Service
     internal class StockService
     {
         
+
         public static List<Stock> stocks = new List<Stock>();
         public static List<string> trades = new List<string>();
 
+        public static SQLOperations sqlOperations = new SQLOperations();
+        
         static StockService()
         {
             FileHandler.LoadStocksFromFile(stocks);
@@ -26,9 +29,13 @@ namespace Stock_Management_System.Service
 
             try
             {
-                Console.Write("Enter type of stock (Equity/Bond): ");
+                Console.Write("Enter type of stock (e for Equity/b for Bond): ");
                 string type = Console.ReadLine();
-
+                if (string.IsNullOrWhiteSpace(type)) throw new ArgumentException("Type cannot be empty.");
+                if(!(type.Trim().Equals("e") || type.Trim().Equals("b")))
+                {
+                    throw new ArgumentException("Type must be e for Equity or b for Bond.");
+                }
                 Console.Write("Enter Stock Id : ");
                 int stockId = int.Parse(Console.ReadLine());
                 if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
@@ -45,19 +52,22 @@ namespace Stock_Management_System.Service
                 decimal price = decimal.Parse(Console.ReadLine());
                 if (price <= 0) throw new ArgumentException("Price must be greater than 0.");
 
-                if (type.Equals("Equity", StringComparison.OrdinalIgnoreCase))
+                if (type.Equals("e", StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter Exchange value : ");
                     string exchange = Console.ReadLine();
-                    Stock stock = new EquityStock(stockId, name, qty, price, type, exchange);
+                    Stock stock = new EquityStock(stockId, name, qty, price, "Equity", exchange);
                     stocks.Add(stock);
+                    sqlOperations.SQLAddition(stock);
+                    
                 }
-                else if (type.Equals("Bond", StringComparison.OrdinalIgnoreCase))
+                else if (type.Equals("b", StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter Interest Rate : ");
                     double interest = double.Parse(Console.ReadLine());
-                    Stock stock = new BondStock(stockId, name, qty, price, type, interest);
+                    Stock stock = new BondStock(stockId, name, qty, price, "Bond", interest);
                     stocks.Add(stock);
+                    sqlOperations.SQLAddition(stock);
                 }
                 else
                 {
@@ -65,7 +75,10 @@ namespace Stock_Management_System.Service
                 }
 
                 FileHandler.SaveStockToFile(stocks);
-                Console.WriteLine("Stock added successfully!\n");
+                Console.WriteLine("Stock added to File successfully!\n");
+
+
+                
             }
             catch (FormatException)
             {
