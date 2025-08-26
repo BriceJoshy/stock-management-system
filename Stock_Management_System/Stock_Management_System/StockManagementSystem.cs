@@ -25,7 +25,6 @@ namespace Stock_Management_System
                     "5.Delete Stock\n" +
                     "6.Trade history\n" +
                     "7.Exit"
-
                     );
                 Console.Write("Enter option : ");
                 int input = 2;
