@@ -8,7 +8,16 @@ namespace Stock_Management_System
     {
         static void Main(string[] args)
         {
+            //Create a File when .txt not present
+            FileStream fs = new FileStream(FileHandler.stockFile, FileMode.OpenOrCreate);
+            fs.Close();
+            FileStream fs1 = new FileStream(FileHandler.tradeFile, FileMode.OpenOrCreate);
+            fs1.Close();
+
+            //Calling the Service constructor to initialize
             var service = new StockService();
+
+            //Main loop
             bool noError = true;
             while (noError)
             {
