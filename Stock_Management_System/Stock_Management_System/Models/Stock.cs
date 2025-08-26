@@ -34,7 +34,9 @@ namespace Stock_Management_System.Models
         public virtual string DisplayDetails()
         {
             //Console.WriteLine($"Stock Details:\nStockId: {StockId}, Name: {Name},Type:{Type} Quantity: {Quantity}, Price: {Price}");
-            return $"StockId: {StockId},Name: {Name},Type:{Type},Quantity: {Quantity},Price: {Price}";        }
-       
+            return $"StockId: {StockId},Name: {Name},Type:{Type},Quantity: {Quantity},Price: {Price}";        
+        }
+
+        public virtual string DisplayDetailsInFormat() { return ""; }
     }
 }
