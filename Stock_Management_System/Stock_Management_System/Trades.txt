@@ -1,0 +1,5 @@
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 40, Date: 26-08-2025 16:54:45
+[BUY] StockId: 3, Name: MRF, Quantity Bought: 2, Date: 26-08-2025 16:55:03
+[SELL] StockId: 3, Name: MRF, Quantity Sold: 5, Date: 26-08-2025 16:55:19
+[BUY] StockId: 3008, Name: UST, Quantity Bought: 40, Date: 26-08-2025 16:55:48
+[SELL] StockId: 3008, Name: UST, Quantity Sold: 150, Date: 26-08-2025 16:56:10
