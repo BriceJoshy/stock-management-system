@@ -1,0 +1,2 @@
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 23, Date: 26-08-2025 15:14:20
+[DELETE] StockId: 6, Name: tata, Deleted on: 26-08-2025 15:18:19

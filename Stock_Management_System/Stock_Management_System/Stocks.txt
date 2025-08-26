@@ -1,4 +1,4 @@
-StockId: 1,Name: TCS,Type:Equity,Quantity: 120,Price: 443,Exchange: NSE
+StockId: 1,Name: TCS,Type:Equity,Quantity: 143,Price: 443,Exchange: NSE
 StockId: 3,Name: MRF,Type:Bond,Quantity: 10,Price: 5000,Interest: 3
 StockId: 1,Name: TCS,Type:Equity,Quantity: 60,Price: 443,Exchange: NSE
 StockId: 3008,Name: UST,Type:Equity,Quantity: 300,Price: 90878.8,Exchange: BSE
