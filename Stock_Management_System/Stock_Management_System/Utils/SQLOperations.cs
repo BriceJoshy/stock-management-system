@@ -123,7 +123,7 @@ namespace Stock_Management_System.Utils
         }
 
         // updates the stock. used in buy and sell functionality
-        public  void UpdateStockQuantityFromSQL(int stockId, int quantity)
+        public  void UpdateStockQuantityinDB(int stockId, int quantity)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
             {

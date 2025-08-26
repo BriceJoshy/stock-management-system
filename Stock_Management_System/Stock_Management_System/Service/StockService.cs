@@ -169,7 +169,7 @@ namespace Stock_Management_System.Service
 
                     // Save to Stocks.txt
                     FileHandler.SaveStockToFile(stocks);
-                    sqlOperations.UpdateStockQuantityFromSQL(stockToBuy.StockId, stockToBuy.Quantity);
+                    sqlOperations.UpdateStockQuantityinDB(stockToBuy.StockId, stockToBuy.Quantity);
 
                     // Log the trade
                     trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
@@ -230,7 +230,7 @@ namespace Stock_Management_System.Service
 
                 // Save updated stock list
                 FileHandler.SaveStockToFile(stocks);
-                sqlOperations.UpdateStockQuantityFromSQL(stockToSell.StockId, stockToSell.Quantity);
+                sqlOperations.UpdateStockQuantityinDB(stockToSell.StockId, stockToSell.Quantity);
 
                 // Log the trade
                 trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
