@@ -36,10 +36,16 @@ namespace Stock_Management_System.Service
                 {
                     throw new ArgumentException("Type must be e for Equity or b for Bond.");
                 }
+
                 Console.Write("Enter Stock Id : ");
                 int stockId = int.Parse(Console.ReadLine());
                 if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
+                //Check whether id already exists
+                if (stocks.Any(s => s.StockId == stockId))
+                {
+                    throw new ArgumentException($"Stock with ID {stockId} already exists.");
 
+                }
                 Console.Write("Enter Stock Name :");
                 string name = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Name cannot be empty.");
