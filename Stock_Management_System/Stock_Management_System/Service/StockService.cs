@@ -26,7 +26,7 @@ namespace Stock_Management_System.Service
 
             try
             {
-                Console.Write("Enter type of stock (Equity/Bond): ");
+                Console.Write("Enter type of stock (e for Equity/b for Bond): ");
                 string type = Console.ReadLine();
 
                 Console.Write("Enter Stock Id : ");
@@ -45,18 +45,18 @@ namespace Stock_Management_System.Service
                 decimal price = decimal.Parse(Console.ReadLine());
                 if (price <= 0) throw new ArgumentException("Price must be greater than 0.");
 
-                if (type.Equals("Equity", StringComparison.OrdinalIgnoreCase))
+                if (type.Equals("e", StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter Exchange value : ");
                     string exchange = Console.ReadLine();
-                    Stock stock = new EquityStock(stockId, name, qty, price, type, exchange);
+                    Stock stock = new EquityStock(stockId, name, qty, price, "Equity", exchange);
                     stocks.Add(stock);
                 }
-                else if (type.Equals("Bond", StringComparison.OrdinalIgnoreCase))
+                else if (type.Equals("b", StringComparison.OrdinalIgnoreCase))
                 {
                     Console.Write("Enter Interest Rate : ");
                     double interest = double.Parse(Console.ReadLine());
-                    Stock stock = new BondStock(stockId, name, qty, price, type, interest);
+                    Stock stock = new BondStock(stockId, name, qty, price, "Bond", interest);
                     stocks.Add(stock);
                 }
                 else

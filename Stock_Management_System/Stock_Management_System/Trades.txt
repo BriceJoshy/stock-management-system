@@ -1,0 +1,1 @@
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 2, Date: 26-08-2025 10:18:36
