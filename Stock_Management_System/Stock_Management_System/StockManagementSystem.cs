@@ -6,12 +6,13 @@ namespace Stock_Management_System
     {
         static void Main(string[] args)
         {
-            FileHandling.SaveStockToFile();
-            FileStream fs = new FileStream(@"..\..\..\Stocks.txt", FileMode.OpenOrCreate);
+            FileStream fs = new FileStream(FileHandling.StocksFile, FileMode.OpenOrCreate);
             fs.Close();
-            FileStream fs1 = new FileStream(@"..\..\..\Trades.txt", FileMode.OpenOrCreate);
+            FileStream fs1 = new FileStream(FileHandling.TradesFile, FileMode.OpenOrCreate);
             fs1.Close();
+            Console.WriteLine("FileHandling.LoadStocksFromFile()");
             FileHandling.LoadStocksFromFile();
+            Console.WriteLine("FileHandling.LoadTradesFromFile()");
             FileHandling.LoadTradesFromFile();
             bool noError = true;
             while (noError)

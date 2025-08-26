@@ -1,1 +1,1 @@
-StockId: 1,Name: tcs,Type:equity,Quantity: 32,Price: 45,Exchange: 70
+StockId: 589,Name: tcs,Type:Equity,Quantity: 50,Price: 600,Exchange: NSC

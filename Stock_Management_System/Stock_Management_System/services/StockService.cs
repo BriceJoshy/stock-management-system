@@ -1,6 +1,7 @@
 ﻿using Stock_Management_System.exceptions;
 using Stock_Management_System.models;
 using Stock_Management_System.utils;
+using Stock_Management_System.services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,60 +74,68 @@ namespace Stock_Management_System.services
         }
         public static void BuyStock()
         {
-            try
+            if (FileHandling.stocks.Count == 0) 
             {
-                Console.Write("Enter Stock ID to buy: ");
-                if (!int.TryParse(Console.ReadLine(), out int stockId))
-                {
-                    Console.WriteLine("Invalid stock ID format.");
-                    return;
-                }
-
-                Stock stockToBuy = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockId);
-                if (stockToBuy == null)
-                {
-                    //FileHandlar.LoadStockFromFile();
-                    FileHandling.LoadStocksFromFile();
-                    //throw new InvalidStockID("Stock with the given ID does not exist.");
-                    Console.WriteLine("Stock with the given ID does not exist.\nAdd new Stock");
-                    AddStock();
-                    return;
-                }
-
-                Console.Write("Enter quantity to buy: ");
-                if (!int.TryParse(Console.ReadLine(), out int quantityToBuy))
-                {
-                    Console.WriteLine("Invalid quantity format.");
-                    return;
-                }
-
-                if (quantityToBuy <= 0)
-                {
-                    throw new NegativePriceOrQuantity("Quantity must be greater than zero.");
-                }
-
-                // Update quantity
-                stockToBuy.Quantity += quantityToBuy;
-
-                // Save to Stocks.txt
-                FileHandling.SaveStockToFile();
-
-                // Log the trade
-                FileHandling.trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
-                FileHandling.SaveTradeToFile();
-                Console.WriteLine("Stock purchase successful and logged.");
+                Console.WriteLine("your stocks are empty!, try to add");
+                StockService.AddStock();
             }
-            catch (InvalidStockID ex)
+            else
             {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            catch (NegativePriceOrQuantity ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("Unexpected Error: " + ex.Message);
+                try
+                {
+                    Console.Write("Enter Stock ID to buy: ");
+                    if (!int.TryParse(Console.ReadLine(), out int stockId))
+                    {
+                        Console.WriteLine("Invalid stock ID format.");
+                        return;
+                    }
+
+                    Stock stockToBuy = FileHandling.stocks.FirstOrDefault(s => s.StockId == stockId);
+                    if (stockToBuy == null)
+                    {
+                        //FileHandlar.LoadStockFromFile();
+                        FileHandling.LoadStocksFromFile();
+                        //throw new InvalidStockID("Stock with the given ID does not exist.");
+                        Console.WriteLine("Stock with the given ID does not exist.\nAdd new Stock");
+                        AddStock();
+                        return;
+                    }
+
+                    Console.Write("Enter quantity to buy: ");
+                    if (!int.TryParse(Console.ReadLine(), out int quantityToBuy))
+                    {
+                        Console.WriteLine("Invalid quantity format.");
+                        return;
+                    }
+
+                    if (quantityToBuy <= 0)
+                    {
+                        throw new NegativePriceOrQuantity("Quantity must be greater than zero.");
+                    }
+
+                    // Update quantity
+                    stockToBuy.Quantity += quantityToBuy;
+
+                    // Save to Stocks.txt
+                    FileHandling.SaveStockToFile();
+
+                    // Log the trade
+                    FileHandling.trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
+                    FileHandling.SaveTradeToFile();
+                    Console.WriteLine("Stock purchase successful and logged.");
+                }
+                catch (InvalidStockID ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+                catch (NegativePriceOrQuantity ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Unexpected Error: " + ex.Message);
+                }
             }
         }
         public static void SellStock()

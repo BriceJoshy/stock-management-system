@@ -12,9 +12,12 @@ namespace Stock_Management_System.utils
         public static List<Stock> stocks = new List<Stock>();
         public static List<string> trades = new List<string>();
 
+        public static string StocksFile = @"..\..\..\Stocks.txt";
+        public static string TradesFile = @"..\..\..\Trades.txt";
+
         public static void SaveStockToFile()
         {
-            using (StreamWriter sw = new StreamWriter(@"..\..\..\Stocks.txt"))
+            using (StreamWriter sw = new StreamWriter(StocksFile))
             {
                 foreach (Stock st in stocks)
                 {
@@ -24,7 +27,7 @@ namespace Stock_Management_System.utils
         }
         public static void SaveTradeToFile()
         {
-            using (StreamWriter sw = new StreamWriter(@"..\..\..\Trades.txt"))
+            using (StreamWriter sw = new StreamWriter(TradesFile))
             {
                 foreach (string trade in trades)
                 {
@@ -34,10 +37,10 @@ namespace Stock_Management_System.utils
         }
         public static void LoadStocksFromFile()
         {
-            string filePath = @"..\..\..\Stocks.txt";
-            if (!File.Exists(filePath)) return;
+            
+            if (!File.Exists(StocksFile)) return;
 
-            string[] lines = File.ReadAllLines(filePath);
+            string[] lines = File.ReadAllLines(StocksFile);
             foreach (string line in lines)
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
@@ -110,10 +113,10 @@ namespace Stock_Management_System.utils
         }
         public static void LoadTradesFromFile()
         {
-            string filePath = @"..\..\..\Trades.txt";
-            if (!File.Exists(filePath)) return;
+            
+            if (!File.Exists(TradesFile)) return;
 
-            string[] lines = File.ReadAllLines(filePath);
+            string[] lines = File.ReadAllLines(TradesFile);
             foreach (string line in lines)
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
