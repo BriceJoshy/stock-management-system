@@ -14,15 +14,19 @@ namespace Stock_Management_System.Models
         {
             Exchange = exchange;
         }
+        public EquityStock() : base() { }
 
         public override string DisplayDetails()
         {
-           //base.DisplayDetails();
-           //Console.WriteLine($", Exchange: {Exchange}");
-            return base.DisplayDetails()+$",Exchange: {Exchange}";
+            //base.DisplayDetails();
+            //Console.WriteLine($", Exchange: {Exchange}");
+            return base.DisplayDetails() + $",Exchange: {Exchange}";
         }
-        public EquityStock() : base() { }
-
-
+        public override string DisplayDetailsInFormat()
+        {
+            return string.Format(
+                "Stock ID: {0,-5}  Name: {1,-10}  Type: {2,-8}  Quantity: {3,-5}  Price: {4,8:N}  Exchange: {5}",
+                StockId, Name, Type, Quantity, Price, Exchange);
+        }
     }
 }

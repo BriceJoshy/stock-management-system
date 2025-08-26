@@ -1,1 +1,3 @@
-StockId: 1,Name: TCS,Type:Equity,Quantity: 50,Price: 443,Exchange: NSE
+StockId: 1,Name: TCS,Type:Equity,Quantity: 60,Price: 443,Exchange: NSE
+StockId: 3008,Name: UST,Type:Equity,Quantity: 300,Price: 90878.8,Exchange: BSE
+StockId: 3,Name: penton,Type:Bond,Quantity: 8,Price: 499,Interest: 6

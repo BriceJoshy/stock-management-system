@@ -21,17 +21,15 @@ namespace Stock_Management_System
             bool noError = true;
             while (noError)
             {
-                Console.WriteLine("Stock Management System\n" +
-                    "1.Buy Stock\n" +
-                    "2.View Stocks\n" +
-                    "3.Sell Stock\n" +
-                    "4.Update Stock\n" +
-                    "5.Delete Stock\n" +
-                    "6.Trade history\n" +
-                    "7.Exit"
-
-                    );
-                Console.Write("Enter option : ");
+                Console.WriteLine("\n=== Stock Management System ===");
+                Console.WriteLine("1. Buy Stock");
+                Console.WriteLine("2. View Stocks");
+                Console.WriteLine("3. Sell Stock");
+                Console.WriteLine("4. Update Stock");
+                Console.WriteLine("5. Delete Stock");
+                Console.WriteLine("6. Trade History");
+                Console.WriteLine("7. Exit");
+                Console.Write("Enter option: ");
                 int input = 2;
                 try
                 {
