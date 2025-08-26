@@ -14,6 +14,10 @@ namespace Stock_Management_System
             FileStream fs1 = new FileStream(FileHandler.tradeFile, FileMode.OpenOrCreate);
             fs1.Close();
 
+            SQLOperations sqlOperations = new SQLOperations();
+            sqlOperations.CreateTable();
+
+
             //Calling the Service constructor to initialize
             var service = new StockService();
 
