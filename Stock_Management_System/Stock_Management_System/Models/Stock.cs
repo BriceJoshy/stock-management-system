@@ -38,5 +38,9 @@ namespace Stock_Management_System.Models
         }
 
         public virtual string DisplayDetailsInFormat() { return ""; }
+        public virtual string Display()
+        {
+            return "";
+        }
     }
 }

@@ -68,6 +68,10 @@ namespace Stock_Management_System.Service
                     equityStock = stock;
 
                     stocks.Add(stock);
+
+                    trades.Add($"[BUY] StockId: {stock.StockId}, Name: {stock.Name}, Quantity: {stock.Quantity}, Date: {DateTime.Now}");
+                    FileHandler.SaveTradeToFile(trades);
+
                     sqlOperations.SQLAddition(stock);
                     
                 }
@@ -80,6 +84,10 @@ namespace Stock_Management_System.Service
                     bondStock = stock;
 
                     stocks.Add(stock);
+
+                    trades.Add($"[ADD] StockId: {stock.StockId}, Name: {stock.Name}, Quantity Bought: {stock.Quantity}, Date: {DateTime.Now}");
+                    FileHandler.SaveTradeToFile(trades);
+
                     sqlOperations.SQLAddition(stock);
                 }
                 else
@@ -186,6 +194,7 @@ namespace Stock_Management_System.Service
                     sqlOperations.UpdateStockQuantityinDB(stockToBuy.StockId, stockToBuy.Quantity);
 
                     // Log the trade
+                    sqlOperations.InsertToTradeHistoryTable(1, stockToBuy, quantityToBuy);
                     trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
                     FileHandler.SaveTradeToFile(trades);
                     Console.WriteLine("Stock purchase successful and logged.");
@@ -247,6 +256,9 @@ namespace Stock_Management_System.Service
                 sqlOperations.UpdateStockQuantityinDB(stockToSell.StockId, stockToSell.Quantity);
 
                 // Log the trade
+
+                sqlOperations.InsertToTradeHistoryTable(2, stockToSell, quantityToSell);
+
                 trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
                 FileHandler.SaveTradeToFile(trades);
                 Console.WriteLine("Stock sold successfully and trade logged.");
@@ -396,5 +408,13 @@ namespace Stock_Management_System.Service
             }
         }
 
+
+        public static void ReportGeneration()
+        {
+            Reports reports = new Reports();
+            reports.GenerateReport();
+        }
     }
+
+    
 }
