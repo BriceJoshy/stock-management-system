@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Models
 {
-    internal class EquityStock : Stock
+    public class EquityStock : Stock
     {
         public string Exchange { get; set; }
 
