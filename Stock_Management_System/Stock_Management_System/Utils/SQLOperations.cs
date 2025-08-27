@@ -21,13 +21,21 @@ namespace Stock_Management_System.Utils
         //tharun db link
         //string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
 
-        //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
-
         //Jatin ds link
         //string connectionString = @"Data Source=748A0A112F585B0\SQLEXPRESS;Initial Catalog=testdb;Integrated Security=True;Trust Server Certificate=True";
 
+<<<<<<< HEAD
         //Brice ds link
         string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+=======
+        //Anek link
+        //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
+        
+        //Megha ds link
+        //string connectionString = @"Data Source=F67C9ED8A06B524\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+
+
+>>>>>>> 704d863c74a6c8d1388c647677e9c1f946533d75
         public void CreateTable()
         {     
             using (SqlConnection connection = new SqlConnection(connectionString))

@@ -131,7 +131,6 @@ namespace Stock_Management_System.Service
             }
         }
 
-
         public static void DisplayTradeDetails()
         {
             foreach (string trade in trades)
