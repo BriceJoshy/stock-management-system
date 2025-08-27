@@ -7,7 +7,7 @@ using Stock_Management_System.Models;
 using Stock_Management_System.Service;
 
 namespace StockManagementTest
-{
+{   
     public class UnitTest1
 
         
