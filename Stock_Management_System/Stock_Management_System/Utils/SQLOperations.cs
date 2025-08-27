@@ -12,10 +12,52 @@ namespace Stock_Management_System.Utils
 {
     internal class SQLOperations
     {
-        string connectionString = @"Data Source=F67C9ED8A06B524\SQLEXPRESS;
-                                    Initial Catalog=StockManagement;
-                                    Integrated Security=True;
-                                    Trust Server Certificate=True";
+
+        string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;
+                                     Initial Catalog=StockManagement;
+                                     Integrated Security=True;
+                                     Trust Server Certificate=True";
+        public List<Stock> getAllStocks()
+        {
+            List<Stock> stocks = new List<Stock>();
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    Console.WriteLine("Fetching data from server...");
+
+                    SqlCommand command = connection.CreateCommand();
+                    command.CommandText = "Select * from Stocks";
+
+
+                    SqlDataReader reader = command.ExecuteReader();
+
+                    if (reader.HasRows)
+                    {
+                        while (reader.Read())
+                        {
+                            //Console.WriteLine(reader[0] + " " + reader[1]);
+                            if (reader[4].Equals("Equity"))
+                            {
+                            EquityStock stock = new Stock() {StockId = reader[0], Name = reader[1], };
+                            }
+                        }
+
+                        //Console.WriteLine("All Data Shown");
+                    }
+                    else
+                    {
+                        Console.WriteLine("No data available for Query");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+
+            }
+        }
         public void CreateTable()
         {
             
