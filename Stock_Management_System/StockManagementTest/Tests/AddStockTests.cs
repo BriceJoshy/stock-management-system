@@ -10,11 +10,12 @@ using Xunit;
 
 namespace StockManagementTest.Tests
 {
-    public class UnitTest1 : IDisposable
+
+    public class AddStockTests : IDisposable
     {
         private readonly StringWriter _consoleOutput;
 
-        public UnitTest1()
+        public AddStockTests()
         {
             // Reset static state before each test
             StockService.stocks = new List<Stock>();
