@@ -1,6 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Stock_Management_System.Models;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -27,9 +28,6 @@ namespace Stock_Management_System.Utils
 
         //Brice ds link
         string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
-
-
-
         public void CreateTable()
         {     
             using (SqlConnection connection = new SqlConnection(connectionString))
@@ -52,10 +50,29 @@ namespace Stock_Management_System.Utils
                         Interest FLOAT
                     );";
 
+                    string tradeHistoryQuery = @"
+                    IF NOT EXISTS (SELECT * FROM sysobjects 
+                                   WHERE name='TradeHistory' AND xtype='U')
+                    CREATE TABLE TradeHistory (
+                        TradeId INT IDENTITY(1,1) PRIMARY KEY,
+                        StockId INT NOT NULL,
+                        TradeType VARCHAR(20) NOT NULL,
+                        StockName VARCHAR(50) NOT NULL,
+                        Quantity VARCHAR(50) NOT NULL,
+                        TradeDate DATETIME NOT NULL
+                    );";
+
+
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.ExecuteNonQuery();
                         Console.WriteLine("Table check complete. 'Stocks' table created if it did not already exist.");
+                    }
+
+                    using (SqlCommand command = new SqlCommand(tradeHistoryQuery, connection))
+                    {
+                        command.ExecuteNonQuery();
+                        Console.WriteLine("Table check complete. 'Trade History' table created if it did not already exist.");
                     }
                 }
                 catch (SqlException ex)
@@ -129,11 +146,10 @@ namespace Stock_Management_System.Utils
                     connection.Open();
                     string query;
 
+                    
+
                     if (stock.Type == "Equity")
                     {
-
-
-
                         query = @"INSERT INTO Stocks
                                 (StockId, StockName, Quantity, Price, StockType, Exchange)
                                 VALUES (@StockId, @StockName, @Quantity, @Price, @StockType, @Exchange);";
@@ -157,17 +173,17 @@ namespace Stock_Management_System.Utils
                         command.Parameters.AddWithValue("@Quantity", stock.Quantity);
                         command.Parameters.AddWithValue("@Price", stock.Price);
                         command.Parameters.AddWithValue("@StockType", stock.Type);
-                    if (stock.Type == "Equity")
-                    {
-                        EquityStock cStock = (EquityStock)stock;
-                        command.Parameters.AddWithValue("@Exchange", cStock.Exchange );
-                        //command.Parameters.AddWithValue("@Interest", )
-                    }
-                    else
-                    {
-                        BondStock cStock = (BondStock)stock;
-                        command.Parameters.AddWithValue("@Interest", cStock.InterestRate);
-                    }
+                        if (stock.Type == "Equity")
+                        {
+                            EquityStock cStock = (EquityStock)stock;
+                            command.Parameters.AddWithValue("@Exchange", cStock.Exchange );
+                            //command.Parameters.AddWithValue("@Interest", )
+                        }
+                        else
+                        {
+                            BondStock cStock = (BondStock)stock;
+                            command.Parameters.AddWithValue("@Interest", cStock.InterestRate);
+                        }
 
                         int rows = command.ExecuteNonQuery();
                         Console.WriteLine(rows > 0 ? "Stock inserted successfully!" : "Insert failed.");
@@ -182,6 +198,8 @@ namespace Stock_Management_System.Utils
                     Console.WriteLine("Error: " + ex.Message);
                 }
             }
+
+            
         }
         // updates the stock. used in buy and sell functionality
         public  void UpdateStockQuantityinDB(int stockId, int quantity)
@@ -331,6 +349,70 @@ namespace Stock_Management_System.Utils
             }
         }
 
+        public void InsertToTradeHistoryTable(int option, Stock stock, int quantity)
+        {
+            string insertQueryForTradeHistory = @"
+                        INSERT INTO TradeHistory (
+                            StockId,
+                            TradeType,
+                            StockName,
+                            Quantity,
+                            TradeDate
+                        )
+                        VALUES (
+                            @StockId,
+                            @TradeType,
+                            @StockName,
+                            @Quantity,
+                            @TradeDate
+                        );";
 
+
+            string TradeType;
+            string QuantityChange;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(insertQueryForTradeHistory, connection))
+                    {
+                        if(option == 1)
+                        {
+                            TradeType = "[BUY]";
+                            QuantityChange = $"Quantity Bought: {quantity}";
+                        }
+                        else
+                        {
+                            TradeType = "[SELL]";
+                            QuantityChange = $"Quantity Sold: {quantity}";
+                        }
+                        command.Parameters.AddWithValue("@StockId", stock.StockId);
+                        command.Parameters.AddWithValue("@TradeType", TradeType);
+                        command.Parameters.AddWithValue("@StockName", stock.Name);
+                        command.Parameters.AddWithValue("@Quantity", QuantityChange);
+                        command.Parameters.AddWithValue("@TradeDate", DateTime.Now);
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                        if (rowsAffected > 0)
+                        {
+                            Console.WriteLine($"Trade added.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Something went wrong.");
+                        }
+                    }
+                }
+                catch (SqlException ex)
+                {
+                    Console.WriteLine("SQL Error: " + ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                }
+            }
+        }
     }
 }
