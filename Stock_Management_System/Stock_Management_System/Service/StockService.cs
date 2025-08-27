@@ -68,7 +68,7 @@ namespace Stock_Management_System.Service
                     equityStock = stock;
 
                     stocks.Add(stock);
-
+                    sqlOperations.InsertToTradeHistoryTable(1, stock, qty);
                     trades.Add($"[BUY] StockId: {stock.StockId}, Name: {stock.Name}, Quantity: {stock.Quantity}, Date: {DateTime.Now}");
                     FileHandler.SaveTradeToFile(trades);
 
@@ -84,8 +84,8 @@ namespace Stock_Management_System.Service
                     bondStock = stock;
 
                     stocks.Add(stock);
-
-                    trades.Add($"[ADD] StockId: {stock.StockId}, Name: {stock.Name}, Quantity Bought: {stock.Quantity}, Date: {DateTime.Now}");
+                    sqlOperations.InsertToTradeHistoryTable(1, stock, qty);
+                    trades.Add($"[BUY] StockId: {stock.StockId}, Name: {stock.Name}, Quantity Bought: {stock.Quantity}, Date: {DateTime.Now}");
                     FileHandler.SaveTradeToFile(trades);
 
                     sqlOperations.SQLAddition(stock);

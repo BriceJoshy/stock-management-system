@@ -142,6 +142,37 @@ namespace Stock_Management_System.Utils
             return dbStocks;
         }
 
+        public List<TradeHistory> GetAllTradesFromDB()
+        {
+            List<TradeHistory> dbTrades = new List<TradeHistory>();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                // select all query
+                string query = "SELECT TradeID, StockId, TradeType, StockName, Quantity, TradeDate from TradeHistory;";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            dbTrades.Add(new TradeHistory()
+                                {
+                                    StockId = Convert.ToInt32(reader["StockID"]),
+                                    TradeType = reader["TradeType"].ToString(),
+                                    StockName = reader["StockName"].ToString(),
+                                    Quantity = reader["Quantity"].ToString(),
+                                    TradeDate = DateTime.Parse(reader["TradeDate"].ToString())
+                                });
+                        }
+                    }
+                }
+            }
+            return dbTrades;
+        }
+
         public void SQLAddition(Stock stock)
         {
            
@@ -386,12 +417,12 @@ namespace Stock_Management_System.Utils
                         if(option == 1)
                         {
                             TradeType = "[BUY]";
-                            QuantityChange = $"Quantity Bought: {quantity}";
+                            QuantityChange = $"Bought: {quantity}";
                         }
                         else
                         {
                             TradeType = "[SELL]";
-                            QuantityChange = $"Quantity Sold: {quantity}";
+                            QuantityChange = $"Sold: {quantity}";
                         }
                         command.Parameters.AddWithValue("@StockId", stock.StockId);
                         command.Parameters.AddWithValue("@TradeType", TradeType);
