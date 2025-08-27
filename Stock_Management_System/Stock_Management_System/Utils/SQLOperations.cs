@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Utils
 {
-    internal class SQLOperations
+    public class SQLOperations
     {
         /*
          add your database links, do not delete, just comment others connection string
