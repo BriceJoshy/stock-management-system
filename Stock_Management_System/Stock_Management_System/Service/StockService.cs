@@ -320,7 +320,12 @@ namespace Stock_Management_System.Service
                             throw new NegativePriceOrQuantity("Interest must be a positive number.");
                         bondStock.InterestRate = newInterest;
                     }
+
                 }
+                FileHandler.SaveStockToFile(stocks);
+                sqlOperations.UpdateStockInDB(stockToUpdate);
+
+                Console.WriteLine("Stock updated successfully!");
             }
             catch (Exception ex)
             {

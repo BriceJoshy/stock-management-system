@@ -1,4 +1,4 @@
-StockId: 1,Name: TCS,Type:Equity,Quantity: 60,Price: 443,Exchange: NSE
+StockId: 1,Name: TCS,Type:Equity,Quantity: 65,Price: 532,Exchange: NSE
 StockId: 2,Name: Apple,Type:Equity,Quantity: 130,Price: 3759.13,Exchange: BSE
 StockId: 3,Name: MRF,Type:Bond,Quantity: 7,Price: 5000,Interest: 3
 StockId: 4,Name: UST,Type:Equity,Quantity: 190,Price: 90878.8,Exchange: BSE
