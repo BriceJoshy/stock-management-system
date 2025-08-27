@@ -6,12 +6,28 @@ using Xunit;
 using Stock_Management_System.Models;
 using Stock_Management_System.Service;
 
-namespace StockManagementTest
+namespace StockManagementTest.Tests
 {
-    public class UnitTest1
-
-        
+    public class AddFunctionalityTests : IDisposable
     {
+        public AddFunctionalityTests()
+        {
+            StockService.stocks = new List<Stock>();
+            StockService.trades = new List<string>();
+
+            // Clear or reset files if your code uses them directly
+            if (File.Exists("Stocks.txt"))
+                File.WriteAllText("Stocks.txt", string.Empty);
+            if (File.Exists("Trades.txt"))
+                File.WriteAllText("Trades.txt", string.Empty);
+        }
+
+        public void Dispose()
+        {
+            // Reset console
+            Console.SetIn(new StreamReader(Console.OpenStandardInput()));
+            Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
+        }
 
         [Fact]
         public void AddStock_WithValidEquity_AddsStock()
