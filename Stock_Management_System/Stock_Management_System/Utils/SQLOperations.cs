@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Utils
 {
-    internal class SQLOperations
+    public class SQLOperations
     {
         string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
         public void CreateTable()
