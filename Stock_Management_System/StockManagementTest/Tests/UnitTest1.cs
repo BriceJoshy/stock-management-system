@@ -1,54 +1,56 @@
+using Stock_Management_System.Models;
+using Stock_Management_System.Service;
+using Stock_Management_System.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using Xunit;
 
-using Stock_Management_System.Models;
-using Stock_Management_System.Service;
+[assembly: CollectionBehavior(DisableTestParallelization = true)] // Disable parallel tests globally in this assembly
 
 namespace StockManagementTest.Tests
 {
+
     public class AddFunctionalityTests : IDisposable
     {
+        private readonly StringWriter _consoleOutput;
+
         public AddFunctionalityTests()
         {
+            // Reset static state before each test
             StockService.stocks = new List<Stock>();
-            StockService.trades = new List<string>();
 
-            // Clear or reset files if your code uses them directly
-            if (File.Exists("Stocks.txt"))
-                File.WriteAllText("Stocks.txt", string.Empty);
-            if (File.Exists("Trades.txt"))
-                File.WriteAllText("Trades.txt", string.Empty);
+            // Clear stock and trade files before each test (adjust paths if needed)
+            if (File.Exists(FileHandler.stockFile))
+                File.WriteAllText(FileHandler.stockFile, string.Empty);
+
+            if (File.Exists(FileHandler.tradeFile))
+                File.WriteAllText(FileHandler.tradeFile, string.Empty);
+
+            // Setup Console output capture
+            _consoleOutput = new StringWriter();
+            Console.SetOut(_consoleOutput);
         }
 
         public void Dispose()
         {
-            // Reset console
-            Console.SetIn(new StreamReader(Console.OpenStandardInput()));
+            // Restore Console input/output after each test
             Console.SetOut(new StreamWriter(Console.OpenStandardOutput()) { AutoFlush = true });
+            Console.SetIn(new StreamReader(Console.OpenStandardInput()));
         }
 
         [Fact]
         public void AddStock_WithValidEquity_AddsStock()
         {
-            StockService.stocks = new List<Stock>();
-            // Arrange: Prepare fake console input
             var input = new StringReader("e\n1\nTCS\n10\n1000\nNSE\n");
             Console.SetIn(input);
 
-            var output = new StringWriter();
-            Console.SetOut(output);
-
-            // Act
             var stock = StockService.AddStock();
 
-            // Assert
             Assert.NotNull(stock);
             Assert.IsType<EquityStock>(stock);
-            Assert.Contains("Stock added to File successfully!", output.ToString());
+            Assert.Contains("Stock added to File successfully!", _consoleOutput.ToString());
         }
-
 
         [Fact]
         public void AddStock_WithNegativeId_ShowsError()
@@ -56,50 +58,35 @@ namespace StockManagementTest.Tests
             var input = new StringReader("e\n-1\nTCS\n10\n1000\nNSE\n");
             Console.SetIn(input);
 
-            var output = new StringWriter();
-            Console.SetOut(output);
-
             var stock = StockService.AddStock();
 
             Assert.Null(stock);
-            Assert.Contains("Stock Id cannot be negative.", output.ToString());
+            Assert.Contains("Stock Id cannot be negative.", _consoleOutput.ToString());
         }
 
         [Fact]
         public void AddStock_WithNullName_ShowsError()
         {
-            // Arrange: Inputs until Name -> leave name blank
             var input = new StringReader("e\n10\n\n5\n100\nNSE\n");
-            // type = e, id = 10, name = (empty), quantity = 5, price = 100, exchange = NSE
             Console.SetIn(input);
 
-            var output = new StringWriter();
-            Console.SetOut(output);
-
-            // Act
             var stock = StockService.AddStock();
 
-            // Assert
             Assert.Null(stock);
-            Assert.Contains("Name cannot be empty.", output.ToString());
+            Assert.Contains("Name cannot be empty.", _consoleOutput.ToString());
         }
-
 
         [Fact]
         public void AddStock_WithValidBond_AddsStock()
         {
-            StockService.stocks = new List<Stock>();
             var input = new StringReader("b\n2\nGovBond\n20\n500\n5.5\n");
             Console.SetIn(input);
-
-            var output = new StringWriter();
-            Console.SetOut(output);
 
             var stock = StockService.AddStock();
 
             Assert.NotNull(stock);
             Assert.IsType<BondStock>(stock);
-            Assert.Contains("Stock added to File successfully!", output.ToString());
+            Assert.Contains("Stock added to File successfully!", _consoleOutput.ToString());
         }
 
         [Fact]
@@ -108,38 +95,29 @@ namespace StockManagementTest.Tests
             var input = new StringReader("x\n");
             Console.SetIn(input);
 
-            var output = new StringWriter();
-            Console.SetOut(output);
-
             var stock = StockService.AddStock();
 
-            Assert.Null(stock); // because exception is caught
-            Assert.Contains("Type must be e for Equity or b for Bond.", output.ToString());
+            Assert.Null(stock);
+            Assert.Contains("Type must be e for Equity or b for Bond.", _consoleOutput.ToString());
         }
+
         [Fact]
         public void AddStock_WithExistingId_ShowsError()
         {
-            // Arrange: First, add a stock with ID = 1
+            // Add a stock with ID = 1 initially
             StockService.stocks = new List<Stock>
             {
                 new EquityStock(1, "Infosys", 5, 500, "Equity", "BSE")
             };
 
-            // Now simulate input with the same ID = 1
             var input = new StringReader("e\n1\nTCS\n10\n1000\nNSE\n");
             Console.SetIn(input);
 
-            var output = new StringWriter();
-            Console.SetOut(output);
-
-            // Act
             var stock = StockService.AddStock();
 
-            // Assert: No new stock should be added, and error message should be printed
             Assert.Null(stock);
-            Assert.Contains("Stock with ID 1 already exists.", output.ToString());
-            Assert.Single(StockService.stocks); // still only 1 stock
+            Assert.Contains("Stock with ID 1 already exists.", _consoleOutput.ToString());
+            Assert.Single(StockService.stocks);
         }
-
     }
 }
