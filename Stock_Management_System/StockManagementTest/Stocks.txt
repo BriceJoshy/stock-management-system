@@ -1,1 +1,0 @@
-StockId: 1,Name: TCS,Type:Equity,Quantity: 10,Price: 1000,Exchange: NSE
