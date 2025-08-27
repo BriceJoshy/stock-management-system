@@ -1,0 +1,13 @@
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 30, Date: 27-08-2025 12:19:15
+[BUY] StockId: 3, Name: MRF, Quantity Bought: 5, Date: 27-08-2025 12:19:27
+[SELL] StockId: 4, Name: UST, Quantity Sold: 50, Date: 27-08-2025 12:19:56
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:15:04
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:16:13
+[SELL] StockId: 1, Name: TCS, Quantity Sold: 100, Date: 27-08-2025 16:19:45
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:20:00
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:21:12
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:23:34
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:24:27
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:26:55
+[BUY] StockId: 1, Name: TCS, Quantity Bought: 50, Date: 27-08-2025 16:30:29
+[SELL] StockId: 1, Name: TCS, Quantity Sold: 350, Date: 27-08-2025 16:32:01
