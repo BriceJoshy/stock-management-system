@@ -12,61 +12,10 @@ namespace Stock_Management_System.Utils
 {
     internal class SQLOperations
     {
-<<<<<<< HEAD
-
-        string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;
-                                     Initial Catalog=StockManagement;
-                                     Integrated Security=True;
-                                     Trust Server Certificate=True";
-        public List<Stock> getAllStocks()
-        {
-            List<Stock> stocks = new List<Stock>();
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                try
-                {
-                    connection.Open();
-                    Console.WriteLine("Fetching data from server...");
-
-                    SqlCommand command = connection.CreateCommand();
-                    command.CommandText = "Select * from Stocks";
-
-
-                    SqlDataReader reader = command.ExecuteReader();
-
-                    if (reader.HasRows)
-                    {
-                        while (reader.Read())
-                        {
-                            //Console.WriteLine(reader[0] + " " + reader[1]);
-                            if (reader[4].Equals("Equity"))
-                            {
-                            EquityStock stock = new Stock() {StockId = reader[0], Name = reader[1], };
-                            }
-                        }
-
-                        //Console.WriteLine("All Data Shown");
-                    }
-                    else
-                    {
-                        Console.WriteLine("No data available for Query");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-
-            }
-        }
-        public void CreateTable()
-        {
-            
-=======
+       
         /*
          add your database links, do not delete, just comment others connection string
          */
->>>>>>> 03f935d6d849ec7346e609b8a128d4ec2a633a2d
 
         //tharun db link
         //string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
