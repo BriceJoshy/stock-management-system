@@ -9,11 +9,11 @@ using Xunit;
 
 namespace StockManagementTest.Tests
 {
-    public class DeletionTest : IDisposable
+    public class DeleteStockTests : IDisposable
     {
         private readonly StringWriter _consoleOutput;
 
-        public DeletionTest()
+        public DeleteStockTests()
         {
             // Reset state before each test
             StockService.stocks = new List<Stock>();

@@ -10,11 +10,11 @@ using Xunit;
 
 namespace StockManagementTest.Tests
 {
-    public class SellFunctionalityTests : IDisposable
+    public class SellStockTests : IDisposable
     {
         private readonly StringWriter _consoleOutput;
 
-        public SellFunctionalityTests()
+        public SellStockTests()
         {
             // Reset in-memory stock/trade data
             StockService.stocks = new List<Stock>();
