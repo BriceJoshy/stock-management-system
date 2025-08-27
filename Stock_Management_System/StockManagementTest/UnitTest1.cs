@@ -7,7 +7,7 @@ using Stock_Management_System.Models;
 using Stock_Management_System.Service;
 
 namespace StockManagementTest
-{
+{   
     public class UnitTest1
 
         
@@ -32,6 +32,7 @@ namespace StockManagementTest
         [Fact]
         public void AddStock_WithValidEquity_AddsStock()
         {
+            StockService.stocks = new List<Stock>();
             // Arrange: Prepare fake console input
             var input = new StringReader("e\n1\nTCS\n10\n1000\nNSE\n");
             Console.SetIn(input);
@@ -51,6 +52,7 @@ namespace StockManagementTest
         [Fact]
         public void AddStock_WithValidBond_AddsStock()
         {
+            StockService.stocks = new List<Stock>();
             var input = new StringReader("b\n2\nGovBond\n20\n500\n5.5\n");
             Console.SetIn(input);
 

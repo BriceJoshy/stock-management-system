@@ -22,7 +22,11 @@ namespace Stock_Management_System.Utils
         //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
 
         //Jatin ds link
-        string connectionString = @"Data Source=748A0A112F585B0\SQLEXPRESS;Initial Catalog=testdb;Integrated Security=True;Trust Server Certificate=True";
+        //string connectionString = @"Data Source=748A0A112F585B0\SQLEXPRESS;Initial Catalog=testdb;Integrated Security=True;Trust Server Certificate=True";
+
+        //Anek link
+        string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
+
         public void CreateTable()
         {     
             using (SqlConnection connection = new SqlConnection(connectionString))
