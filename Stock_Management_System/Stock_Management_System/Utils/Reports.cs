@@ -12,12 +12,13 @@ namespace Stock_Management_System.Utils
 
         private List<Stock> stocks = sqlOperations.GetAllStocksFromDB();
 
+        private List<TradeHistory> trades = sqlOperations.GetAllTradesFromDB();
         public void TotalInventoryValue()
         {
             decimal totalInventoryValue = stocks.Sum(stock => stock.Quantity * stock.Price);
             Console.WriteLine("\nTotal Inventory Value");
             Console.WriteLine("----------------------------------------");
-            Console.WriteLine($"Total Value: ₹{totalInventoryValue:N2}");
+            Console.WriteLine($"Total Value: ${totalInventoryValue:N2}");
         }
 
         public void MostExpensiveStock()
@@ -49,7 +50,7 @@ namespace Stock_Management_System.Utils
             if (stocks.Count > 0)
             {
                 decimal avgPrice = stocks.Average(stock => stock.Price);
-                Console.WriteLine($"Average Price: ₹{avgPrice:N2}");
+                Console.WriteLine($"Average Price: ${avgPrice:N2}");
             }
             else
             {
@@ -59,28 +60,72 @@ namespace Stock_Management_System.Utils
 
         public void StockListReport()
         {
-            Console.WriteLine("\nStock List");
-            Console.WriteLine("--------------------------------------------------------------------------------");
-            Console.WriteLine($"{"ID",+5} {"Name",+17} {"Type",-1} {"Qty",-5} {"Price",-10} {"Exchange",-10} {"Interest",-8}");
-            Console.WriteLine("--------------------------------------------------------------------------------");
+            List<EquityStock> equityStocks = new List<EquityStock>();
+            List<BondStock> bondStocks = new List<BondStock>();
 
-            foreach (var item in stocks)
+            Console.WriteLine("\nStock List");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------");
+            foreach (Stock item in stocks)
             {
-                // Assuming DisplayDetailsInFormat() returns a formatted string
-                // You can alternatively directly format fields here
-                Console.WriteLine(item.DisplayDetailsInFormat());
+                if(item is EquityStock)
+                {
+                    EquityStock equityStock = (EquityStock)item;
+                    equityStocks.Add(equityStock);
+                }
+                else
+                {
+                    BondStock bondStock = (BondStock)item;
+                    bondStocks.Add(bondStock);
+                }
+            }
+
+            Console.WriteLine("\nEquity Stocks:");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------");
+            Console.WriteLine($"{"ID",+5} {"Name",+17} {"Type",+17} {"Qty",15} {"Price(in $)",+22} {"Exchange",+15}");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------");
+            foreach (EquityStock item in equityStocks)
+            {
+                Console.WriteLine(item.Display());
+            }
+
+            Console.WriteLine("\n");
+
+            Console.WriteLine("\nBond Stocks:");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------");
+            Console.WriteLine($"{"ID",+5} {"Name",+17} {"Type",+17} {"Qty",15} {"Price(in $)",+18} {"Interest Rate",+20}");
+            Console.WriteLine("-------------------------------------------------------------------------------------------------");
+            foreach (BondStock item in bondStocks)
+            {
+                Console.WriteLine(item.Display());
+            }
+
+
+        }
+
+
+        public void TradeHistoryReport()
+        {
+            Console.WriteLine("\nTrade History");
+            Console.WriteLine("---------------------------------------------------------------------------------------------");
+            Console.WriteLine($"{"Stock ID",+5} {"Trade Type",+17} {"Stock Name",+17} {"Quantity",15} {"Date",+22}");
+            Console.WriteLine("---------------------------------------------------------------------------------------------");
+
+            foreach (TradeHistory item in trades)
+            {
+                Console.WriteLine(item.Display());
             }
         }
 
         public void GenerateReport()
         {
-            Console.WriteLine("\n===================== INVENTORY REPORT =====================");
+            Console.WriteLine("\n===================== INVENTORY REPORT ========================================================");
             TotalInventoryValue();
             MostExpensiveStock();
             LowestQuantityStock();
             AverageStockPrice();
             StockListReport();
-            Console.WriteLine("===============================================================\n");
+            TradeHistoryReport();
+            Console.WriteLine("=================================================================================================\n");
         }
     }
 }
