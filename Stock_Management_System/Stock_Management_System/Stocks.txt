@@ -1,3 +1,12 @@
+<<<<<<< HEAD
 StockId: 1,Name: TCS,Type:Equity,Quantity: 120,Price: 443,Exchange: NSE
 StockId: 2,Name: srfgsrg,Type:Bond,Quantity: 45,Price: 2456,Interest: 4.46
 StockId: 3,Name: MRF,Type:Bond,Quantity: 10,Price: 5000,Interest: 3
+=======
+StockId: 1,Name: TCS,Type:Equity,Quantity: 65,Price: 532,Exchange: NSE
+StockId: 2,Name: Apple,Type:Equity,Quantity: 130,Price: 3759.13,Exchange: BSE
+StockId: 3,Name: MRF,Type:Bond,Quantity: 7,Price: 5000,Interest: 3
+StockId: 4,Name: UST,Type:Equity,Quantity: 190,Price: 90878.8,Exchange: BSE
+StockId: 5,Name: Tesla,Type:Bond,Quantity: 45,Price: 2456,Interest: 4.46
+StockId: 6,Name: Google,Type:Bond,Quantity: 40,Price: 67000,Interest: 12
+>>>>>>> 03f935d6d849ec7346e609b8a128d4ec2a633a2d

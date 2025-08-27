@@ -30,11 +30,20 @@ namespace Stock_Management_System.Utils
             }
         }
 
-        public static void LoadStocksFromFile(List<Stock> stocks)
-        {
-            if (!File.Exists(stockFile)) return;
+        public static void LoadStocksFromFile(List<Stock> stocks) 
+        { 
+            if (!File.Exists(stockFile))
+            {
+                Console.WriteLine("Stock file not found.");
+                return;
+            }
+
+            Console.WriteLine("Loading stocks from file...");
+
+            List<Stock> fileStocks = new List<Stock>();
 
             string[] lines = File.ReadAllLines(stockFile);
+
             foreach (string line in lines)
             {
                 if (string.IsNullOrWhiteSpace(line)) continue;
@@ -42,6 +51,7 @@ namespace Stock_Management_System.Utils
                 try
                 {
                     string[] parts = line.Split(',');
+
                     int stockId = 0;
                     string name = "", type = "", exchange = "";
                     int quantity = 0;
@@ -51,6 +61,7 @@ namespace Stock_Management_System.Utils
                     foreach (string part in parts)
                     {
                         string trimmed = part.Trim();
+
                         if (trimmed.StartsWith("StockId:"))
                             stockId = int.Parse(trimmed.Replace("StockId:", "").Trim());
                         else if (trimmed.StartsWith("Name:"))
@@ -67,16 +78,50 @@ namespace Stock_Management_System.Utils
                             interest = double.Parse(trimmed.Replace("Interest:", "").Trim());
                     }
 
+                    Stock stock;
+
                     if (type == "Bond")
-                        stocks.Add(new BondStock(stockId, name, quantity, price, type, interest));
+                        stock = new BondStock(stockId, name, quantity, price, type, interest);
                     else if (type == "Equity")
-                        stocks.Add(new EquityStock(stockId, name, quantity, price, type, exchange));
+                        stock = new EquityStock(stockId, name, quantity, price, type, exchange);
+                    else
+                        continue; // Unknown type, skip
+
+                    fileStocks.Add(stock);
                 }
-                catch
+                catch (Exception ex)
                 {
+                    Console.WriteLine($"Error parsing line: {line}");
+                    Console.WriteLine($"Details: {ex.Message}");
                     continue;
                 }
             }
+
+            // Add parsed stocks to in-memory list
+            stocks.AddRange(fileStocks);
+
+            // Compare with DB
+            SQLOperations sqlOperations = new SQLOperations();
+            List<Stock> dbStocks = sqlOperations.GetAllStocksFromDB();
+
+            var comparer = new StockIdComparer();
+
+            var newStocks = fileStocks
+                            .Except(dbStocks, comparer)
+                            .ToList();
+
+            if (newStocks.Count == 0)
+            {
+                Console.WriteLine("All stocks in file already exist in DB. No new inserts.");
+                return;
+            }
+
+            foreach (var stock in newStocks)
+            {
+                sqlOperations.SQLAddition(stock);
+            }
+
+            Console.WriteLine($"{newStocks.Count} new stocks inserted into the database.");
         }
 
         public static void LoadTradesFromFile(List<string> trades)

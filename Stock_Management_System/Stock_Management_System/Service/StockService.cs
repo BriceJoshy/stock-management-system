@@ -36,10 +36,16 @@ namespace Stock_Management_System.Service
                 {
                     throw new ArgumentException("Type must be e for Equity or b for Bond.");
                 }
+
                 Console.Write("Enter Stock Id : ");
                 int stockId = int.Parse(Console.ReadLine());
                 if (stockId < 0) throw new ArgumentException("Stock Id cannot be negative.");
+                //Check whether id already exists
+                if (stocks.Any(s => s.StockId == stockId))
+                {
+                    throw new ArgumentException($"Stock with ID {stockId} already exists.");
 
+                }
                 Console.Write("Enter Stock Name :");
                 string name = Console.ReadLine();
                 if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Name cannot be empty.");
@@ -163,6 +169,7 @@ namespace Stock_Management_System.Service
 
                     // Save to Stocks.txt
                     FileHandler.SaveStockToFile(stocks);
+                    sqlOperations.UpdateStockQuantityinDB(stockToBuy.StockId, stockToBuy.Quantity);
 
                     // Log the trade
                     trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
@@ -223,6 +230,7 @@ namespace Stock_Management_System.Service
 
                 // Save updated stock list
                 FileHandler.SaveStockToFile(stocks);
+                sqlOperations.UpdateStockQuantityinDB(stockToSell.StockId, stockToSell.Quantity);
 
                 // Log the trade
                 trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
@@ -312,7 +320,12 @@ namespace Stock_Management_System.Service
                             throw new NegativePriceOrQuantity("Interest must be a positive number.");
                         bondStock.InterestRate = newInterest;
                     }
+
                 }
+                FileHandler.SaveStockToFile(stocks);
+                sqlOperations.UpdateStockInDB(stockToUpdate);
+
+                Console.WriteLine("Stock updated successfully!");
             }
             catch (Exception ex)
             {
@@ -344,7 +357,7 @@ namespace Stock_Management_System.Service
                 if (confirmation.Equals("y"))
                 {
                     stocks.Remove(stockToDelete);
-
+                    sqlOperations.DeleteStockFromSQL(stockToDelete.StockId);
                     // Save updated stock list to file
                     FileHandler.SaveStockToFile(stocks);
 
