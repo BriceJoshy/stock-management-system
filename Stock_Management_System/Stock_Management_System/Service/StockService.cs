@@ -184,6 +184,7 @@ namespace Stock_Management_System.Service
 
                     // Save to Stocks.txt
                     FileHandler.SaveStockToFile(stocks);
+                    sqlOperations.UpdateStockQuantityinDB(stockToBuy.StockId, stockToBuy.Quantity);
 
                     // Log the trade
                     trades.Add($"[BUY] StockId: {stockToBuy.StockId}, Name: {stockToBuy.Name}, Quantity Bought: {quantityToBuy}, Date: {DateTime.Now}");
@@ -244,6 +245,7 @@ namespace Stock_Management_System.Service
 
                 // Save updated stock list
                 FileHandler.SaveStockToFile(stocks);
+                sqlOperations.UpdateStockQuantityinDB(stockToSell.StockId, stockToSell.Quantity);
 
                 // Log the trade
                 trades.Add($"[SELL] StockId: {stockToSell.StockId}, Name: {stockToSell.Name}, Quantity Sold: {quantityToSell}, Date: {DateTime.Now}");
@@ -333,7 +335,12 @@ namespace Stock_Management_System.Service
                             throw new NegativePriceOrQuantity("Interest must be a positive number.");
                         bondStock.InterestRate = newInterest;
                     }
+
                 }
+                FileHandler.SaveStockToFile(stocks);
+                sqlOperations.UpdateStockInDB(stockToUpdate);
+
+                Console.WriteLine("Stock updated successfully!");
             }
             catch (Exception ex)
             {
