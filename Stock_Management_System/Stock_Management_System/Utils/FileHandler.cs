@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Utils
 {
-    internal class FileHandler
+    public class FileHandler
     {
         public static string stockFile = @"..\..\..\Stocks.txt";
         public static string tradeFile = @"..\..\..\Trades.txt";

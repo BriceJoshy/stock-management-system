@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Service
 {
-    internal class StockService
+    public class StockService
     {
         
 
@@ -24,9 +24,10 @@ namespace Stock_Management_System.Service
             FileHandler.LoadStocksFromFile(stocks);
             FileHandler.LoadTradesFromFile(trades);
         }
-        public static void AddStock()
+        public static Stock AddStock()
         {
-
+            Stock equityStock = null;
+            Stock bondStock = null;
             try
             {
                 Console.Write("Enter type of stock (e for Equity/b for Bond): ");
@@ -63,6 +64,9 @@ namespace Stock_Management_System.Service
                     Console.Write("Enter Exchange value : ");
                     string exchange = Console.ReadLine();
                     Stock stock = new EquityStock(stockId, name, qty, price, "Equity", exchange);
+
+                    equityStock = stock;
+
                     stocks.Add(stock);
                     sqlOperations.SQLAddition(stock);
                     
@@ -72,6 +76,9 @@ namespace Stock_Management_System.Service
                     Console.Write("Enter Interest Rate : ");
                     double interest = double.Parse(Console.ReadLine());
                     Stock stock = new BondStock(stockId, name, qty, price, "Bond", interest);
+                    
+                    bondStock = stock;
+
                     stocks.Add(stock);
                     sqlOperations.SQLAddition(stock);
                 }
@@ -97,6 +104,14 @@ namespace Stock_Management_System.Service
             catch (Exception ex)
             {
                 Console.WriteLine($"Unexpected error: {ex.Message}\n");
+            }
+
+            if (equityStock != null) {
+                return equityStock;
+            }
+            else
+            {
+                return bondStock;
             }
         }
 
