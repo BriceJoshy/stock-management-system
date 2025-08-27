@@ -17,7 +17,7 @@ namespace Stock_Management_System.Utils
          */
 
         //tharun db link
-        //string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+        string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
 
         //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
 
