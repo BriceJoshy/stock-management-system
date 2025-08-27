@@ -7,7 +7,7 @@ using Stock_Management_System.Service;
 using Stock_Management_System.Models;
 using Stock_Management_System.Utils;
 
-namespace StockManagementTest
+namespace StockManagementTest.Tests
 {
     public class UpdateStockTests : IDisposable
     {

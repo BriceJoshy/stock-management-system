@@ -8,7 +8,7 @@ using Xunit;
 
 [assembly: CollectionBehavior(DisableTestParallelization = true)] // Disable parallel tests globally in this assembly
 
-namespace StockManagementTest
+namespace StockManagementTest.Tests
 {
     public class UnitTest1 : IDisposable
     {
