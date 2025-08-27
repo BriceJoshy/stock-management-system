@@ -1,1 +1,0 @@
-[DELETE] StockId: 1, Name: TCS, Deleted on: 27-08-2025 20:24:51
