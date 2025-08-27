@@ -7,7 +7,7 @@ using System.IO;
 using Xunit;
 
 
-namespace StockManagementTest
+namespace StockManagementTest.Tests
 {
     public class DeletionTest : IDisposable
     {
