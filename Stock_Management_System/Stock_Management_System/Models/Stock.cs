@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Stock_Management_System.Models
 {
-    internal abstract class Stock
+    public abstract class Stock
     {
         public int StockId { get; set; }
         public string Name { get; set; }
