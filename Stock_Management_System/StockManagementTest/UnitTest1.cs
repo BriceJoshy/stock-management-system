@@ -12,22 +12,6 @@ namespace StockManagementTest
 
         
     {
-        [Fact]
-        public void AddStock_WithNegativeId_ShowsError()
-        {
-            var input = new StringReader("e\n-1\nTCS\n10\n1000\nNSE\n");
-            Console.SetIn(input);
-
-            var output = new StringWriter();
-            Console.SetOut(output);
-
-            var stock = StockService.AddStock();
-
-            Assert.Null(stock);
-            Assert.Contains("Stock Id cannot be negative.", output.ToString());
-        }
-        
-        
 
         [Fact]
         public void AddStock_WithValidEquity_AddsStock()
@@ -48,6 +32,42 @@ namespace StockManagementTest
             Assert.IsType<EquityStock>(stock);
             Assert.Contains("Stock added to File successfully!", output.ToString());
         }
+
+
+        [Fact]
+        public void AddStock_WithNegativeId_ShowsError()
+        {
+            var input = new StringReader("e\n-1\nTCS\n10\n1000\nNSE\n");
+            Console.SetIn(input);
+
+            var output = new StringWriter();
+            Console.SetOut(output);
+
+            var stock = StockService.AddStock();
+
+            Assert.Null(stock);
+            Assert.Contains("Stock Id cannot be negative.", output.ToString());
+        }
+
+        [Fact]
+        public void AddStock_WithNullName_ShowsError()
+        {
+            // Arrange: Inputs until Name -> leave name blank
+            var input = new StringReader("e\n10\n\n5\n100\nNSE\n");
+            // type = e, id = 10, name = (empty), quantity = 5, price = 100, exchange = NSE
+            Console.SetIn(input);
+
+            var output = new StringWriter();
+            Console.SetOut(output);
+
+            // Act
+            var stock = StockService.AddStock();
+
+            // Assert
+            Assert.Null(stock);
+            Assert.Contains("Name cannot be empty.", output.ToString());
+        }
+
 
         [Fact]
         public void AddStock_WithValidBond_AddsStock()
