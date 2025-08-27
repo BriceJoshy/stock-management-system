@@ -31,7 +31,7 @@ namespace Stock_Management_System
                 Console.WriteLine("3. Sell Stock");
                 Console.WriteLine("4. Update Stock");
                 Console.WriteLine("5. Delete Stock");
-                Console.WriteLine("6. Trade History");
+                Console.WriteLine("6. Generate Report");
                 Console.WriteLine("7. Exit");
                 Console.Write("Enter option: ");
                 int input = 2;
@@ -72,8 +72,9 @@ namespace Stock_Management_System
                         break; 
                     }
                     case 6: 
-                    { 
-                        StockService.DisplayTradeDetails(); 
+                    {
+                            //StockService.DisplayTradeDetails(); 
+                            StockService.ReportGeneration();
                         break; 
                     }
                     case 7: 

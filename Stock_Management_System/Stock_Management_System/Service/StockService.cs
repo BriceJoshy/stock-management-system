@@ -382,5 +382,13 @@ namespace Stock_Management_System.Service
             }
         }
 
+
+        public static void ReportGeneration()
+        {
+            Reports reports = new Reports();
+            reports.GenerateReport();
+        }
     }
+
+    
 }
