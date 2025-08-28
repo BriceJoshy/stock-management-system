@@ -25,7 +25,7 @@ namespace Stock_Management_System.Models
         public override string DisplayDetailsInFormat()
         {
             return string.Format(
-                "Stock ID: {0,-5}  Name: {1,-10}  Type: {2,-8}  Quantity: {3,-5}  Price: {4,10:N}  InterestRate: {5,5}%",
+                "Stock ID: {0,-5}  Name: {1,-10}  Type: {2,-8}  Quantity: {3,-5}  Price: {4,10:N}  InterestRate: {5}%",
                 StockId, Name, Type, Quantity, Price, InterestRate);
         }
 
