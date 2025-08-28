@@ -26,13 +26,13 @@ namespace Stock_Management_System.Utils
 
 
         //Brice ds link
-        string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+        //string connectionString = @"Data Source=E3690B5A375E503\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
         
         //Anek link
         //string connectionString = @"Data Source=49910B97724F574\SQLEXPRESS;Initial Catalog=Stockmanagement;Integrated Security=True;Trust Server Certificate=True";
         
         //Megha ds link
-        //string connectionString = @"Data Source=F67C9ED8A06B524\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
+        string connectionString = @"Data Source=F67C9ED8A06B524\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
 
         public void CreateTable()
         {     
