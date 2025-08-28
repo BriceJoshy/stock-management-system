@@ -3,7 +3,7 @@ StockId: 2,Name: Apple,Type:Equity,Quantity: 130,Price: 3759.13,Exchange: BSE
 StockId: 3,Name: MRF,Type:Bond,Quantity: 12,Price: 5000,Interest: 3
 StockId: 4,Name: UST,Type:Equity,Quantity: 140,Price: 90878.8,Exchange: BSE
 StockId: 5,Name: Tesla,Type:Bond,Quantity: 45,Price: 2456,Interest: 4.46
-StockId: 6,Name: Google,Type:Bond,Quantity: 40,Price: 67000,Interest: 12
+StockId: 6,Name: Google,Type:Bond,Quantity: 42,Price: 68000,Interest: 12
 StockId: 7,Name: Mount,Type:Equity,Quantity: 40,Price: 5000,Exchange: NSE
 StockId: 8,Name: Nice Stock,Type:Equity,Quantity: 40,Price: 4500,Exchange: NSE
 StockId: 9,Name: Nice,Type:Bond,Quantity: 300,Price: 3400,Interest: 3.5
