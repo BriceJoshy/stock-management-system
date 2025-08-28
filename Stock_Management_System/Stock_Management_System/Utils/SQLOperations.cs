@@ -22,7 +22,7 @@ namespace Stock_Management_System.Utils
         string connectionString = @"Data Source=1C67D606F047501\SQLEXPRESS;Initial Catalog=StockManagement;Integrated Security=True;Trust Server Certificate=True";
 
         //Jatin ds link
-        //string connectionString = @"Data Source=748A0A112F585B0\SQLEXPRESS;Initial Catalog=testdb;Integrated Security=True;Trust Server Certificate=True";
+        string connectionString = @"Data Source=748A0A112F585B0\SQLEXPRESS;Initial Catalog=testdb;Integrated Security=True;Trust Server Certificate=True";
 
 
         //Brice ds link
