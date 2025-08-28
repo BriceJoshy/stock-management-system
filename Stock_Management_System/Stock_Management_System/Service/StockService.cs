@@ -350,8 +350,6 @@ namespace Stock_Management_System.Service
                 }
                 FileHandler.SaveStockToFile(stocks);
                 sqlOperations.UpdateStockInDB(stockToUpdate);
-
-                Console.WriteLine("Stock updated successfully!");
             }
             catch (Exception ex)
             {
