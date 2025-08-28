@@ -23,5 +23,3 @@
 [DELETE] StockId: 8, Name: Nice Stock, Deleted on: 28-08-2025 08:27:34
 [BUY] StockId: 8, Name: Nifty 50, Quantity: 3000, Date: 28-08-2025 08:32:33
 [SELL] StockId: 4, Name: UST, Quantity Sold: 49, Date: 28-08-2025 08:33:48
-[BUY] StockId: 6, Name: Google, Quantity Bought: 12, Date: 28-08-2025 4.43.14 PM
-
