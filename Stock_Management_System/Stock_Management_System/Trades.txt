@@ -18,3 +18,8 @@
 [SELL] StockId: 2, Name: Apple, Quantity Sold: 100, Date: 27-08-2025 20:39:20
 [ADD] StockId: 9, Name: Nice, Quantity Bought: 300, Date: 27-08-2025 20:40:02
 [BUY] StockId: 10, Name: Yayaayay, Quantity: 400, Date: 27-08-2025 20:42:56
+[BUY] StockId: 3, Name: MRF, Quantity Bought: 78, Date: 28-08-2025 08:24:20
+[SELL] StockId: 10, Name: Yayaayay, Quantity Sold: 300, Date: 28-08-2025 08:26:04
+[DELETE] StockId: 8, Name: Nice Stock, Deleted on: 28-08-2025 08:27:34
+[BUY] StockId: 8, Name: Nifty 50, Quantity: 3000, Date: 28-08-2025 08:32:33
+[SELL] StockId: 4, Name: UST, Quantity Sold: 49, Date: 28-08-2025 08:33:48
